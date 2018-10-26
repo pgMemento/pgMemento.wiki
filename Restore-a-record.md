@@ -37,3 +37,13 @@ FROM
   pgmemento.restore_record(1, 10, 'table_A', 'public', 555, TRUE)
   AS (log JSONB);
 ```
+
+## The restore query
+
+Another possibility is to call the `pgmemento.restore_query` function which returns the query string that is also used by `pgmemento.restore_record` internally.
+
+```sql
+SELECT pgmemento.restore_query(1, 10, 'table_A', 'public', 555);
+```
+
+The query text can be quite long depending on the number of columns. So, better export the result into a SQL file. Now, it can be used to retrieve a given record in a relational layout without a column definition list.
