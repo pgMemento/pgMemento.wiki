@@ -13,3 +13,4 @@
 * [Uninstall pgMemento](https://github.com/pgMemento/pgMemento/wiki/Uninstall-pgMemento)
 
 ### Logging behaviour
+* [What is logged](https://github.com/pgMemento/pgMemento/wiki/What-is-logged)
