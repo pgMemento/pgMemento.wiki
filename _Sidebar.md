@@ -17,3 +17,5 @@
 * [DML logging](https://github.com/pgMemento/pgMemento/wiki/DML-logging)
 * [DDL logging](https://github.com/pgMemento/pgMemento/wiki/DDL-logging)
 * [User-defined session infos](https://github.com/pgMemento/pgMemento/wiki/User-defined-session-infos)
+
+### Query logs
