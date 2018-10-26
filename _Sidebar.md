@@ -7,3 +7,4 @@
 ### Installation
 * [Requirements](https://github.com/pgMemento/pgMemento/wiki/Requirements)
 * [Install pgMemento](https://github.com/pgMemento/pgMemento/wiki/Install-pgMemento)
+* [Database schema](https://github.com/pgMemento/pgMemento/wiki/Database-schema)
