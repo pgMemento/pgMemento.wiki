@@ -1,0 +1,1 @@
+Restoring a set of records from a table works very similar like restoring a record. You just have to leave out the `aid` (`audit_id`) parameter.
