@@ -15,3 +15,4 @@
 ### Logging behaviour
 * [What is logged](https://github.com/pgMemento/pgMemento/wiki/What-is-logged)
 * [DML logging](https://github.com/pgMemento/pgMemento/wiki/DML-logging)
+* [DDL logging](https://github.com/pgMemento/pgMemento/wiki/DDL-logging)
