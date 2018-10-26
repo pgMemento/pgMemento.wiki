@@ -19,3 +19,4 @@
 * [User-defined session infos](https://github.com/pgMemento/pgMemento/wiki/User-defined-session-infos)
 
 ### Query logs
+* [Containment](https://github.com/pgMemento/pgMemento/wiki/Containment)
