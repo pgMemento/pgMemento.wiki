@@ -22,7 +22,7 @@ The returned text can be attached to the following query:
 SELECT
   *
 FROM
-  pgmemento.restore_record_definition(1, 10, 'table_A', 'public', 555, FALSE)
+  pgmemento.restore_record(1, 10, 'table_A', 'public', 555, FALSE)
   AS (id integer, column_B text, column_C character, audit_id bigint);
 ```
 
@@ -34,6 +34,6 @@ Things become simpler if you want to return historic tuples as JSONB, as the col
 SELECT
   *
 FROM
-  pgmemento.restore_record_definition(1, 10, 'table_A', 'public', 555, TRUE)
+  pgmemento.restore_record(1, 10, 'table_A', 'public', 555, TRUE)
   AS (log JSONB);
 ```
