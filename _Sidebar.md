@@ -33,3 +33,6 @@
 ### Reverting transactions
 * [How reverts work](https://github.com/pgMemento/pgMemento/wiki/How-reverts-work)
 * [Reverting multiple transactions](https://github.com/pgMemento/pgMemento/wiki/Reverting-multiple-transactions)
+
+### Future development
+* [Branching](https://github.com/pgMemento/pgMemento/wiki/Branching)
