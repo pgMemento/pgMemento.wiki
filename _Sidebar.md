@@ -21,3 +21,4 @@
 ### Query logs
 * [Search by key](https://github.com/pgMemento/pgMemento/wiki/Search-by-key)
 * [Search by key and value](https://github.com/pgMemento/pgMemento/wiki/Search-by-key-and-value)
+* [Merge JSONB logs](https://github.com/pgMemento/pgMemento/wiki/Merge-JSONB-logs)
