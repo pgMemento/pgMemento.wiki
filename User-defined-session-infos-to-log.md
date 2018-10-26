@@ -2,7 +2,12 @@ The Postgres functions used for logging transactions can only track server-side 
 configuration parameter, named `pgmemento.session_info`:
 
 ```sql
-SELECT set_config('pgmemento.session_info', '{"client_user":"fxku", "message":"Added new category to table"}'::text, FALSE);
+SELECT
+  set_config(
+    'pgmemento.session_info',
+    '{"client_user":"fxku", "message":"Added new category to table"}'::text,
+    FALSE
+  );
 ```
 
 _**Note:**_ The value of `session_info` should be valid JSON to later query the `session_info` column with JSONB operators. Otherwise, the text is converted with `to_jsonb` which might not produce valid JSON.
