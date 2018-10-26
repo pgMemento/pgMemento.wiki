@@ -27,3 +27,13 @@ WHERE
 ORDER BY
   c.ordinal_position;
 ```
+
+## Restore only if changed
+
+`pgmemento.restore_value` will always return a value as long as a log for this column is found the `row_log` table which has been inserted before or during the given transaction. To get a historic value that was inserted exactly at the given transaction call the `pgmemento.restore_change` function.
+
+```sql
+SELECT pgmemento.restore_change(10, 555, 'column_B', NULL::text);
+```
+
+This query will be faster as the whole history before the transaction does not have to be scanned. It is used for example to revert `ALTER COLUMN` events.
