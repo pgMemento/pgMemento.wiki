@@ -24,5 +24,6 @@
 * [Merge JSONB logs](https://github.com/pgMemento/pgMemento/wiki/Merge-JSONB-logs)
 
 ### Restore data
+* [Thinking in transactions](https://github.com/pgMemento/pgMemento/wiki/Thinking-in-transactions)
 * [Restore a value](https://github.com/pgMemento/pgMemento/wiki/Restore-a-value)
 * 
