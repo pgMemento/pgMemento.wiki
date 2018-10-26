@@ -7,20 +7,17 @@ The second logging stage is related to the data that has changed. Row-level trig
 
 For example, an UPDATE command on `table_A` changing the value of some rows of `column_B` to `new_value` will appear in the log tables like this:
 
-TRANSACTION_LOG (columns process_id, client_port not displayed)
-
+_**TRANSACTION_LOG** (columns process_id, client_port not displayed)_
 | ID  | txid     | stmt_date                | user_name  | client_name  | application_name  | session_info            |
 | --- |:-------- |:------------------------:|:----------:|:------------:|:-----------------:|:-----------------------:|
 | 1   | 1000000  | 2018-02-22 15:00:00.100  | felix      | ::1/128      | psql              | {"client_user":"fxku"}  |
 
-TABLE_EVENT_LOG
-
+_**TABLE_EVENT_LOG**_
 | ID  | transaction_id | op_id | table_operation | schema_name | table_name  | table_relid |
 | --- |:--------------:|:-----:|:---------------:|:-----------:|:-----------:|:-----------:|
 | 1   | 1              | 4     | UPDATE          | public      | table_A     | 44444444    |
 
-ROW_LOG
-
+_**ROW_LOG**_
 | ID  | event_id  | audit_id | changes                  |
 | --- |:---------:|:--------:|:------------------------:|
 | 1   | 1         | 555      | {"column_B":"old_value"} |
