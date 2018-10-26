@@ -1,4 +1,8 @@
-To enable auditing for an entire database schema simply run the `INIT.sql` script. You will face the follwing prompts:
+To enable auditing for an entire database schema simply run the `INIT.sql` script from a shell environment with the psql client.
+
+`psql -h localhost -p 5432 -U my_user -d my_database -f INIT.sql`
+
+You will face the follwing prompts:
 1. Specify the target database schema you want to log.
 2. Define a set of tables you want to exclude from auditing (comma-separated list).
 3. Decide to log already existing data as inserted. y for yes, n for no.
