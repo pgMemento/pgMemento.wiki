@@ -1,4 +1,6 @@
+
 ![alt text](https://github.com/pgMemento/pgMemento/blob/master/material/pgmemento_logo.png "pgMemento Logo")
+
 
 **pgMemento** provides an audit trail for DML and DDL changes inside a PostgreSQL database. The logged information is bound to table events and transactions and not to timestamp fields, which are often used by other audit trail solutions to specify the validity interval of a tuple. Managing logs with transactions allows for rolling back events selectively by keeping the database consistent.
 
