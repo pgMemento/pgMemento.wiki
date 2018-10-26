@@ -11,3 +11,5 @@
 * [Start pgMemento](https://github.com/pgMemento/pgMemento/wiki/Start-pgMemento)
 * [Pause and restart logging](https://github.com/pgMemento/pgMemento/wiki/Pause-and-restart-logging)
 * [Uninstall pgMemento](https://github.com/pgMemento/pgMemento/wiki/Uninstall-pgMemento)
+
+### Logging behaviour
