@@ -11,6 +11,7 @@
 * [Start pgMemento](https://github.com/pgMemento/pgMemento/wiki/Start-pgMemento)
 * [Pause and restart logging](https://github.com/pgMemento/pgMemento/wiki/Pause-and-restart-logging)
 * [Uninstall pgMemento](https://github.com/pgMemento/pgMemento/wiki/Uninstall-pgMemento)
+* [Upgrade from v0.5 to v0.6](https://github.com/pgMemento/pgMemento/wiki/Upgrade-from-v0.5-to-v0.6)
 
 ### Logging behaviour
 * [What is logged](https://github.com/pgMemento/pgMemento/wiki/What-is-logged)
