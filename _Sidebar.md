@@ -10,4 +10,4 @@
 * [Install pgMemento](https://github.com/pgMemento/pgMemento/wiki/Install-pgMemento)
 * [Start pgMemento](https://github.com/pgMemento/pgMemento/wiki/Start-pgMemento)
 * [Pause and restart logging](https://github.com/pgMemento/pgMemento/wiki/Pause-and-restart-logging)
-* [Uninstall](https://github.com/pgMemento/pgMemento/wiki/Uninstall-pgMemento)
+* [Uninstall pgMemento](https://github.com/pgMemento/pgMemento/wiki/Uninstall-pgMemento)
