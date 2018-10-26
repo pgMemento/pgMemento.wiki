@@ -11,20 +11,20 @@ _**TRANSACTION_LOG** (columns process_id, client_port not displayed)_
 
 | ID  | txid     | stmt_date                | user_name  | client_name  | application_name  | session_info            |
 | --- |:-------- |:------------------------:|:----------:|:------------:|:-----------------:|:-----------------------:|
-| 1   | 1000000  | 2018-02-22 15:00:00.100  | felix      | ::1/128      | psql              | {"client_user":"fxku"}  |
+| 10  | 1000000  | 2018-10-26 16:00:00.100  | felix      | ::1/128      | psql              | {"client_user":"fxku"}  |
 
 _**TABLE_EVENT_LOG**_
 
 | ID  | transaction_id | op_id | table_operation | schema_name | table_name  | table_relid |
 | --- |:--------------:|:-----:|:---------------:|:-----------:|:-----------:|:-----------:|
-| 1   | 1              | 4     | UPDATE          | public      | table_A     | 44444444    |
+| 10  | 10             | 4     | UPDATE          | public      | table_A     | 44444444    |
 
 _**ROW_LOG**_
 
 | ID  | event_id  | audit_id | changes                  |
 | --- |:---------:|:--------:|:------------------------:|
-| 1   | 1         | 555      | {"column_B":"old_value"} |
-| 2   | 1         | 556      | {"column_B":"old_value"} |
-| 3   | 1         | 557      | {"column_B":"old_value"} |
+| 1   | 10        | 555      | {"column_B":"old_value"} |
+| 2   | 10        | 556      | {"column_B":"old_value"} |
+| 3   | 10        | 557      | {"column_B":"old_value"} |
 
 As you can see only the changes are logged. DELETE and TRUNCATE commands would cause logging of complete rows while INSERTs would leave a the `changes` field blank. Thus, there is no data redundancy.
