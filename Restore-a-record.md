@@ -5,9 +5,12 @@ To restore a complete tuple use the function `pgmemento.restore_record`. It requ
 3. `table_name` - name of the table the record belongs to
 4. `schema_name` - name of the schema the table belongs to
 5. `aid` - the `audit_id` that defines which row you are intrested in
-6. `jsonb_output` - flag attribute to choose for relational of JSONB layout
+6. `all_versions` - flag to retrieve all different historic versions for given audit_id
+7. `jsonb_output` - flag to choose for relational of JSONB layout
 
-The function is implemented to return any record. So, it necessary to provide a column definition list with the column names and data type which have to match the logs. Again, the `audit_column_log` could be queried but for conveniance you can use a function that returns the correct column definition list for you:
+_**Note:**_ The temporal filter ist defined by the second transaction ID parameter. The first argument is only useful to test if the given row has changed within the transaction ID window. If no event occurred the function returns nothing. So, use 1 to be sure, a record is returned (requires a baseline).
+ 
+`pgmemento.restore_record` returns any record. So, it is necessary to provide a column definition list with the column names and data types which have to match the logs. Again, the `audit_column_log` could be queried but for convenience you can use the function `pgmemento.restore_record_definition` that returns the correct column definition list for you:
 
 ```sql
 SELECT pgmemento.restore_record_definition(10, 'table_A', 'public');
@@ -22,7 +25,7 @@ The returned text can be attached to the following query:
 SELECT
   *
 FROM
-  pgmemento.restore_record(1, 10, 'table_A', 'public', 555, FALSE)
+  pgmemento.restore_record(1, 10, 'table_A', 'public', 555, FALSE, FALSE)
   AS (id integer, column_B text, column_C character, audit_id bigint);
 ```
 
@@ -34,9 +37,15 @@ Things become simpler if you want to return historic tuples as JSONB, as the col
 SELECT
   *
 FROM
-  pgmemento.restore_record(1, 10, 'table_A', 'public', 555, TRUE)
+  pgmemento.restore_record(1, 10, 'table_A', 'public', 555, FALSE, TRUE)
   AS (log JSONB);
 ```
+
+## Returning multiple versions for given audt_id
+
+If you are not only interested in the historic version before the second transaction ID parameter, but want to inspect the evolution of one row switch the `all_versions` flag to true. This will return all versions within transaction ID frame. So narrowing the filter window can be really helpful if your audit trail is already quite long.
+
+
 
 ## The restore query
 
