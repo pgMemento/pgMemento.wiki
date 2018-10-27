@@ -43,16 +43,32 @@ FROM
 
 ## Returning multiple versions for given audt_id
 
-If you are not only interested in the historic version before the second transaction ID parameter, but want to inspect the evolution of one row switch the `all_versions` flag to true. This will return all versions within transaction ID frame. So narrowing the filter window can be really helpful if your audit trail is already quite long.
+If you are not only interested in the historic version before the second transaction ID parameter, but want to inspect the evolution of one row switch the `all_versions` flag to true. This will return all versions within the transaction ID frame. Narrowing the filter window can be really helpful if your audit trail is already quite long.
 
+With the `all_versions` option activated the returned rows also include the corresponding event_id and transaction_id to facilitate the analysis of your audit trail. Therefore, the column definition list needs to be extended by these two columns. The `pgmemento.restore_record_definition` function also provide a flag to include them.
 
+```sql
+SELECT pgmemento.restore_record_definition(10, 'table_A', 'public', TRUE);
+
+                                        restore_record_definition
+---------------------------------------------------------------------------------------------------------------
+ AS (id integer, column_B text, column_C character, audit_id bigint, event_id integer, transaction_id integer)
+
+SELECT
+  *
+FROM
+  pgmemento.restore_record(1, 10, 'table_A', 'public', 555, TRUE, FALSE)
+  AS (id integer, column_B text, column_C character, audit_id bigint, event_id integer, transaction_id integer);
+``` 
+
+The queried versions can, of course, be restored to JSONB, too.
 
 ## The restore query
 
 Another possibility is to call the `pgmemento.restore_query` function which returns the query string that is also used by `pgmemento.restore_record` internally.
 
 ```sql
-SELECT pgmemento.restore_query(1, 10, 'table_A', 'public', 555);
+SELECT pgmemento.restore_query(1, 10, 'table_A', 'public', 555, FALSE);
 ```
 
 The query text can be quite long depending on the number of columns. So, better export the result into a SQL file. Now, it can be used to retrieve a given record in a relational layout without a column definition list.
