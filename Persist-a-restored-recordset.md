@@ -11,3 +11,10 @@ With the `pgmemento.restore_schema_state` state function you can restore all log
 ```sql
 SELECT pgmemento.restore_table_state(1, 10, 'public', 'target_schema', 'VIEW', TRUE)
 ```
+
+## Work with a past state
+
+If past states were restored as tables they do not have primary keys or indexes assigned to them. References between tables are lost as well. If the user wants to work on the restored table or database state - like he would do with the production state - he can use the procedures `pgmemento.pkey_table_state`, `pgmemento.fkey_table_state` and 
+`pgmemento.index_table_state`. These procedures create primary keys, foreign keys and indexes on behalf of the recent constraints defined in the production schema. 
+
+_**Note:**_ If table and/or database structures have changed fundamentally over time it might not be possible to recreate constraints and indexes as their metadata is not yet logged by pgMemento.
