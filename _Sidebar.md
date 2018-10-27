@@ -29,6 +29,7 @@
 * [Restore a value](https://github.com/pgMemento/pgMemento/wiki/Restore-a-value)
 * [Restore a record](https://github.com/pgMemento/pgMemento/wiki/Restore-a-record)
 * [Restore a recordset (table)](https://github.com/pgMemento/pgMemento/wiki/Restore-a-recordset-(table))
+* [Persist a restored recordset](https://github.com/pgMemento/pgMemento/wiki/Persist-a-restored-recordset)
 
 ### Reverting transactions
 * [How reverts work](https://github.com/pgMemento/pgMemento/wiki/How-reverts-work)
