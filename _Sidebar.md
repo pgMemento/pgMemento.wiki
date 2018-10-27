@@ -35,5 +35,8 @@
 * [How reverts work](https://github.com/pgMemento/pgMemento/wiki/How-reverts-work)
 * [Reverting multiple transactions](https://github.com/pgMemento/pgMemento/wiki/Reverting-multiple-transactions)
 
+### Manage the audit trail
+* [Delete logs](https://github.com/pgMemento/pgMemento/wiki/Delete-logs)
+
 ### Future development
 * [Branching](https://github.com/pgMemento/pgMemento/wiki/Branching)
