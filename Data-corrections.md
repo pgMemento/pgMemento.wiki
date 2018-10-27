@@ -9,5 +9,5 @@ SELECT pgmemento.delete_key(555, 'column_B', 'old_value'::text);
 2. Call `pgmemento.update_key`, pass the audit_id, the path to the key in the form of an array, the old and new value which can be of any type.
 
 ```sql
-SELECT pgmemento.update_key(555, '{column_B}', 'old_value'::text, 'corrected old value'::text);
+SELECT pgmemento.update_key(555, '{column_B}', 'old_value'::text, 'corrected value'::text);
 ```
