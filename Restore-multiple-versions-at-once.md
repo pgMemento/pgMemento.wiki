@@ -17,3 +17,7 @@ FROM
 ``` 
 
 The queried versions can, of course, be restored to JSONB, too.
+
+## Multiple version for all rows
+
+Use `pgmemento.restore_recordsets` to retrieve all versions of all rows that have changed during the given transaction ID frame. Be careful, as this can reproduce the entire history of the given table. Better use it only along with smaller transaction ID windows.
