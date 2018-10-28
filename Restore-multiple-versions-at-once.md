@@ -12,7 +12,7 @@ SELECT pgmemento.restore_record_definition(10, 'table_A', 'public', TRUE);
 SELECT
   *
 FROM
-  pgmemento.restore_record(1, 10, 'table_A', 'public', 555, TRUE)
+  pgmemento.restore_records(1, 10, 'table_A', 'public', 555)
   AS (id integer, column_B text, column_C character, audit_id bigint, event_id integer, transaction_id integer);
 ``` 
 
