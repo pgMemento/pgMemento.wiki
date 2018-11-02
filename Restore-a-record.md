@@ -9,10 +9,12 @@ To restore a complete tuple use the function `pgmemento.restore_record`. It requ
 
 _**Note:**_ The temporal filter is defined by the second transaction ID parameter. The first argument is only useful to test if the given row has changed within the transaction ID window. If no event occurred the function returns nothing. So, use 1 to be sure, a record is returned (requires a baseline).
  
-`pgmemento.restore_record` returns any record. So, it is necessary to provide a column definition list with the column names and data types which have to match the logs. Again, the `audit_column_log` could be queried but for convenience you can use the function `pgmemento.restore_record_definition` that returns the correct column definition list for you:
+## Column definition list
+
+`pgmemento.restore_record` returns any record. So, it is necessary to provide a column definition list with the column names and data types which have to match the logs. Again, the `audit_column_log` could be queried but for convenience you can use the function `pgmemento.restore_record_definition` that returns the correct column definition list for you. Like the `pgmemento.restore_record` function it can take two transaction ID values but unless you are not interested in restoring [mutliple versions](https://github.com/pgMemento/pgMemento/wiki/Restore-multiple-versions-at-once) the first parameter is not taken into account.
 
 ```sql
-SELECT pgmemento.restore_record_definition(10, 'table_A', 'public');
+SELECT pgmemento.restore_record_definition(1, 10, 'table_A', 'public');
 
                     restore_record_definition
 ---------------------------------------------------------------------
@@ -30,7 +32,7 @@ FROM
 
 ## Returning JSONB
 
-Things become simpler if you want to return historic tuples as JSONB, as the column definition list is reduced to one JSONB column. Note, that the last (optional) argument has to be TRUE.
+Things become simpler if you want to return historic tuples as JSONB, as the column definition list is reduced to one JSONB column. Note, that the last (optional) argument of `pgmemento.restore_record` has to be TRUE.
 
 ```sql
 SELECT
