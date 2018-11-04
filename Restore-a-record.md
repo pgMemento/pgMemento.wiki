@@ -11,10 +11,9 @@ _**Note:**_ The temporal filter is defined by the second transaction ID paramete
  
 ## Column definition list
 
-`pgmemento.restore_record` returns any record. So, it is necessary to provide a column definition list with the column names and data types which have to match the logs. Again, the `audit_column_log` could be queried but for convenience you can use the function `pgmemento.restore_record_definition` that returns the correct column definition list for you. Like the `pgmemento.restore_record` function it can take two transaction ID values but unless you are not interested in restoring [mutliple versions](https://github.com/pgMemento/pgMemento/wiki/Restore-multiple-versions-at-once) the first parameter is not taken into account.
-
+`pgmemento.restore_record` returns any record. So, it is necessary to provide a column definition list with the column names and data types which have to match the logs. Again, the `audit_column_log` could be queried but for convenience you can use the function `pgmemento.restore_record_definition` that returns the correct column definition list for you.
 ```sql
-SELECT pgmemento.restore_record_definition(1, 10, 'table_A', 'public');
+SELECT pgmemento.restore_record_definition(10, 'table_A', 'public');
 
                     restore_record_definition
 ---------------------------------------------------------------------
