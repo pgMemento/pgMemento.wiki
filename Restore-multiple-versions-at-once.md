@@ -58,7 +58,7 @@ FROM (
       FROM
         pgmemento.audit_table_log
       WHERE
-        relid = 'public.objects'::regclass::oid
+        relid = 'public.table_A'::regclass::oid
       )
   ORDER BY
     e.transaction_id,
