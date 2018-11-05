@@ -24,9 +24,54 @@ The queried versions can, of course, be restored to JSONB, too.
 
 If the table layout of the rows you want to restore has changed, pgMemento will try to restore columns from all versions. To avoid column ambiguity, a count suffix will be appended to the names. The `pgmemento.restore_record_definition` function also follows this behaviour.
 
-_**Note:**_ In the final result there is no way to see, when a column version did not exist. You can only guess when a value hops from one column to another. The JSONB output would be a perfect fit to tackle this problem, but so far the conversion happens after the restore process. Thus, multiple column versions also appear in the JSONB result. However, there is a workaround to get JSONB objects with distinct keys.  
+_**Note:**_ In the final result there is no way to see, when a column version did not exist. You can only guess when a value hops from one column to another. The JSONB output would be a perfect fit to tackle this problem, but so far the conversion happens after the restore process. Thus, multiple column versions also appear in the JSONB result. However, there is a workaround to get JSONB objects with distinct keys (see next paragraph).  
 
 RENAME COLUMN events represent an edge case which does not produce a row version because nothing is logged in the `pgmemento.row_log` table. However, the renamed column does appear in the result set but without any values. This might change in the future. For now, as soon as an event is logged in the `row_log` table the current value of the renamed column will appear in the result and the value of the previous version will be NULL.
+
+## Multiple version with `restore.record`
+
+Instead of calling `pgmemento.restore_records` to get all versions at once, it is also possible to iterate over all events with the `pgmemento.restore.record` function with JSONB output. This can be done with a LATERAL construct. To see the evolution of a tuple for all events use a fixed lower boundary for the transaction ID window. To see logs only when a change ocurred use a lead window functions to get pairs of subsequent events (see outcommented field in query):
+
+```sql
+SELECT
+  i.filter_tid,
+  i.table_operation,
+  j.log
+FROM (
+  SELECT
+    first_value(e.transaction_id) OVER () AS first_tid,
+    e.transaction_id AS filter_tid,
+    --e.transaction_id AS first_tid,
+    --COALESCE(lead(e.transaction_id) OVER (), e.transaction_id + 1) AS filter_tid,
+    e.table_operation
+  FROM
+    pgmemento.table_event_log e
+  LEFT JOIN
+    pgmemento.row_log r
+    ON r.event_id = e.id
+  WHERE
+    e.table_relid = 'public.table_A'::regclass::oid
+    AND (r.audit_id = 10 OR e.op_id IN (1,12,2,22))
+    AND e.transaction_id > (
+      SELECT
+        min(lower(txid_range))
+      FROM
+        pgmemento.audit_table_log
+      WHERE
+        relid = 'public.objects'::regclass::oid
+      )
+  ORDER BY
+    e.transaction_id,
+    e.id
+) i,
+LATERAL (
+  SELECT
+    *
+  FROM
+    pgmemento.restore_record(i.first_tid, i.filter_tid, 'table_A', 'public', 10, TRUE)
+    AS (log JSONB)
+) j;
+```
 
 ## Multiple version for all rows
 
