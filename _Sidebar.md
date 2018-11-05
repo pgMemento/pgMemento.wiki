@@ -13,6 +13,9 @@
 * [Uninstall pgMemento](https://github.com/pgMemento/pgMemento/wiki/Uninstall-pgMemento)
 * [Upgrade from v0.5 to v0.6](https://github.com/pgMemento/pgMemento/wiki/Upgrade-from-v0.5-to-v0.6)
 
+### Schema
+* [Audit_table_log](https://github.com/pgMemento/pgMemento/wiki/Audit_table_log)
+
 ### Logging behaviour
 * [What is logged](https://github.com/pgMemento/pgMemento/wiki/What-is-logged)
 * [DML logging](https://github.com/pgMemento/pgMemento/wiki/DML-logging)
