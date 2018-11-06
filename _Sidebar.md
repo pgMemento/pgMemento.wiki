@@ -15,6 +15,7 @@
 
 ### Schema
 * [Audit_table_log](https://github.com/pgMemento/pgMemento/wiki/Audit_table_log)
+* [Audit_column_log](https://github.com/pgMemento/pgMemento/wiki/Audit_column_log)
 
 ### Logging behaviour
 * [What is logged](https://github.com/pgMemento/pgMemento/wiki/What-is-logged)
