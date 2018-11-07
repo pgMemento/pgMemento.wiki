@@ -1,12 +1,12 @@
 The `pgmemento.audit_column_log` table stores information about audited columns, which is important when restoring previous versions of tuples and tables. It contains the following columns:
-* id SERIAL: Primary Key
-* audit_table_id INTEGER NOT NULL: Foreign Key to `pgmemento.audit_table_log`
-* column_name TEXT NOT NULL: The name of the column 
-* ordinal_position INTEGER: The ordinal position within the table
-* data_type TEXT: The column's data type (incl typemods)
-* column_default TEXT: The column's default expression
-* not_null BOOLEAN: A flag to tell, if the column is a NOT NULL column or not
-* txid_range numrange: Stores the transaction IDs when the column has been created and dropped
+* `id SERIAL`: Primary Key
+* `audit_table_id INTEGER NOT NULL`: Foreign Key to `pgmemento.audit_table_log`
+* `column_name TEXT NOT NULL`: The name of the column 
+* `ordinal_position INTEGER`: The ordinal position within the table
+* `data_type TEXT`: The column's data type (incl typemods)
+* `column_default TEXT`: The column's default expression
+* `not_null BOOLEAN`: A flag to tell, if the column is a NOT NULL column or not
+* `txid_range numrange`: Stores the transaction IDs when the column has been created and dropped
 
 The `txid_range` column behaves in the same way like in the [audit_table_log](https://github.com/pgMemento/pgMemento/wiki/Audit_table_log) table. Lower boundary exclusive, upper boundary inclusive. When a column is ranamed or altered the range for the old version is closed and a new row is inserted. If the table is renamed there will also be new entries for all its columns in the `audit_column_log` because they need to reference to a new ID in `audit_table_log`. To trace different versions of the same column check the `ordinal_position` value.
 
