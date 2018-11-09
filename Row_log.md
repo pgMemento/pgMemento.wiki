@@ -1,0 +1,7 @@
+The `pgmemento.row_log` table is the most important log table in pgMemento, because it stores the historic data a.k.a the audit trail. It only consists of four columns:
+* `id BIGSERIAL`: The Primary Key
+* `event_id INTEGER NOT NULL`: Foreign Key to `table_event_log` table
+* `audit_id BIGINT NOT NULL`: The implicit link to a table's row 
+* `changes JSONB`: The old values of changed columns in a JSONB object
+
+The `row_log` is filled by [AFTER table triggers](https://github.com/pgMemento/pgMemento/wiki/DML-logging) or some [event triggers](https://github.com/pgMemento/pgMemento/wiki/DDL-logging) e.g. in case of ALTER COLUMN or DROP COLUMN events. The `audit_id` column creates the link to each row of audited tables. It's the tracer of the audit trail.
