@@ -15,6 +15,7 @@
 
 ### Schema
 * [Transaction_log](https://github.com/pgMemento/pgMemento/wiki/Transaction_log)
+* [Table_event_log](https://github.com/pgMemento/pgMemento/wiki/Table_event_log)
 * [Audit_table_log](https://github.com/pgMemento/pgMemento/wiki/Audit_table_log)
 * [Audit_column_log](https://github.com/pgMemento/pgMemento/wiki/Audit_column_log)
 
