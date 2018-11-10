@@ -1,4 +1,4 @@
-To enable auditing for an entire database schema simply run the `INIT.sql` script from a shell environment with the psql client.
+To activate auditing for an entire database schema simply run the `INIT.sql` script from a shell environment with the psql client.
 
 `psql -h localhost -p 5432 -U my_user -d my_database -f INIT.sql`
 
@@ -10,7 +10,7 @@ You will face the follwing prompts:
 
 **_Note:_** Logging existing data as inserted is useful to have a proper baseline for the audit trail.
 
-Auditing can also be enabled manually for single tables using the following function, which adds an additional `audit_id` column to the table and creates triggers that are fired during DML changes.
+Auditing can also be started manually for single tables using the following function, which adds an additional `audit_id` column to the table and creates triggers that are fired during DML changes.
 
 ```sql
 SELECT pgmemento.create_table_audit('table_A', 'public', TRUE);
