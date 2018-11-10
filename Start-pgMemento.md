@@ -16,7 +16,7 @@ Auditing can also be started manually for single tables using the following func
 SELECT pgmemento.create_table_audit('table_A', 'public', TRUE);
 ```
 
-With the last argument you define, if existing data is logged or not. For each row in the audited tables another row will be written to the `row_log` table telling the system that it has been 'inserted' at the timestamp the procedure has been executed. Depending on the number of tables to alter and on the amount of data that has to be defined as INSERTed this process can take a while. By passing FALSE for the last argument nothing is logged in the first place. If you change your mind later, you can still call `pgmemento.log_table_state` (or `pgmemento.log_schema_state`).
+With the last argument you define, if existing data is logged or not. For each row in the audited tables another row will be written to the `row_log` table telling the system that it has been 'inserted' at the timestamp the procedure has been executed. Depending on the number of tables to alter and on the amount of data that has to be defined as INSERTed this process can take a while. By passing FALSE for the last argument nothing is logged in the first place. If you change your mind later, you can still call `pgmemento.log_table_baseline` (or `pgmemento.log_schema_baseline`), but for a clean baseline you should do it before the first queries against the table.
 
 **_Hint:_** When setting up a new database I would recommend to start pgMemento after bulk imports. Otherwise the import will be slower and several different timestamps might appear in the `transaction_log` table.
 
