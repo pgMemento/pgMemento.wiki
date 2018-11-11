@@ -21,6 +21,7 @@
 * [Audit_table_log](https://github.com/pgMemento/pgMemento/wiki/Audit_table_log)
 * [Audit_column_log](https://github.com/pgMemento/pgMemento/wiki/Audit_column_log)
 * [Audit_tables VIEW](https://github.com/pgMemento/pgMemento/wiki/Audit_tables-VIEW)
+* [Audit_tables_dependency VIEW](https://github.com/pgMemento/pgMemento/wiki/Audit_tables_dependency-VIEW)
 
 ### Logging behaviour
 * [What is logged](https://github.com/pgMemento/pgMemento/wiki/What-is-logged)
