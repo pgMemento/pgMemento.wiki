@@ -5,7 +5,7 @@ As of version 0.6 the `pgmemento` schema consist of 5 log tables and 2 view:
 * [table_event_log](https://github.com/pgMemento/pgMemento/wiki/Table_event_log) [TABLE]: Stores metadata about table events related to transactions
 * [row_log](https://github.com/pgMemento/pgMemento/wiki/Row_log) [TABLE]: Table for data log
 * [audit_tables](https://github.com/pgMemento/pgMemento/wiki/Audit_tables-VIEW) [VIEW]: Displays tables currently audited by pgMemento incl. information about the transaction range
-* `audit_tables_dependency` [VIEW]: Lists audited tables in order of their dependencies with each other
+* [audit_tables_dependency](https://github.com/pgMemento/pgMemento/wiki/Audit_tables_dependency-VIEW) [VIEW]: Lists audited tables in order of their dependencies with each other
 
 The following figure shows how the log tables are referenced with each other:
 ![alt text](https://github.com/pgMemento/pgMemento/blob/master/material/log_tables.png "Log tables of pgMemento")
