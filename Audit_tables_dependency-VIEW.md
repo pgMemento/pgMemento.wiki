@@ -1,4 +1,4 @@
-The `pgmemento.audit_tables_dependency` view is based on a recursive query that traverses the foreign key relationship between audited tables. It contains the following columns:
+The `pgmemento.audit_tables_dependency` view is based on a recursive query that traverses the foreign key relationships between audited tables. It contains the following columns:
 * `relid OID`: The OID of the table
 * `schema_name NAME`: The schema name the table belongs to
 * `table_name NAME`: The name of the table
