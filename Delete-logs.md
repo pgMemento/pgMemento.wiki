@@ -1,2 +1,1 @@
-To delete entries in the audit table pgMemento offers a simple API to remove logs caused by one transaction (`delete_txid_log`) or one event (`delete_table_event_log`). The function `delete_audit_table_log` removes entries from the tables `audit_table_log` and `audit_column_log`. One has to be sure that deleting logs changes the audit trail of the
-data. Historic versions of tuples and tables will get lost.
+To delete entries in the audit table pgMemento offers a simple API to remove logs caused by one transaction (`delete_txid_log`) or one event (`delete_table_event_log`). One has to be sure that deleting logs changes the audit trail of the data. Historic versions of tuples and tables will get lost.
