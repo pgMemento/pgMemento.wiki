@@ -42,7 +42,7 @@
 * [Restore multiple versions at once](https://github.com/pgMemento/pgMemento/wiki/Restore-multiple-versions-at-once)
 * [Persist a restored recordset](https://github.com/pgMemento/pgMemento/wiki/Persist-a-restored-recordset)
 
-### Reverting transactions
+### Revert transactions
 * [How reverts work](https://github.com/pgMemento/pgMemento/wiki/How-reverts-work)
 * [Reverting multiple transactions](https://github.com/pgMemento/pgMemento/wiki/Reverting-multiple-transactions)
 
