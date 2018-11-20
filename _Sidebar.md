@@ -53,3 +53,5 @@
 ### Future development
 * [Branching](https://github.com/pgMemento/pgMemento/wiki/Branching)
 * [More log tables for database objects](https://github.com/pgMemento/pgMemento/wiki/More-log-tables-for-database-objects)
+* [Testing](https://github.com/pgMemento/pgMemento/wiki/Testing)
+* [Collection of ideas]
