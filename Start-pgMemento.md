@@ -26,4 +26,6 @@ If `INIT.sql` has not been used event triggers can be created by calling the fol
 SELECT pgmemento.create_schema_event_trigger(TRUE);
 ```
 
-With TRUE an additional event trigger for `CREATE TABLE` events is created (**not for `CREATE TABLE AS` events!**).
+With `TRUE` an additional event trigger for `CREATE TABLE` events is created (**not for `CREATE TABLE AS` events!**).
+
+**_Note:_** The `CREATE TABLE` event trigger fires no matter in which database schema a table is created. In the future there might be a `audit_schema_log` table to control this.
