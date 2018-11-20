@@ -4,6 +4,8 @@ To upgrade from v0.5 to v0.6 simply run the `UPGRADE_v05_to_v06.sql` script with
 
 It will replace all functions and alters/updates the log tables. The script should finish with the message _"pgMemento upgrade completed!"_.
 
+**_Note:_** The replacement of trigger functions will drop the table triggers as well. So, during the upgrade there will be a very short gap of milliseconds where data changes are not logged.
+
 ## Breaking changes
 
 * Foreign key on `transaction_id` column (int) in `table_event_log` now references `transaction_log.id` instead of `txid` column (bigint). Reflect change in funtion arguments and range columns addressing the transaction ID.
