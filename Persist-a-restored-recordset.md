@@ -3,13 +3,13 @@ The restore API also allows for persisting a restored recordset as either a TABL
 ```sql
 SELECT
   pgmemento.restore_table_state(
-    1,
-    10,
-    'table_A',
-    'public',
-    'target_schema',
-    'VIEW',
-     TRUE
+    start_from_tid := 1,
+    end_at_tid := 10,
+    original_table_name := 'table_A',
+    original_schema_name := 'public',
+    target_schema_name := 'target_schema',
+    target_table_type := 'VIEW',
+    update_state := TRUE
   );
 ```
 
@@ -20,12 +20,12 @@ With the `pgmemento.restore_schema_state` state function you can restore all log
 ```sql
 SELECT
   pgmemento.restore_table_state(
-    1,
-    10,
-    'public',
-    'target_schema',
-    'VIEW',
-    TRUE
+    start_from_tid := 1,
+    end_at_tid := 10,
+    original_table_name := 'public',
+    target_schema_name := 'target_schema',
+    target_table_type := 'VIEW',
+    update_state := TRUE
   );
 ```
 
