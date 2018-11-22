@@ -1,5 +1,6 @@
 ## Ideas for v0.7
 
+* Add a timestamp column to `table_event_log` and feed it with `statement_timestamp()`. This way multiple events of the same type can be logged per transaction.
 * Have an `audit_schema_log` table to control for which schemas pgMemento has been initialized and where to handle CREATE TABLE events
 * Restore previous table state also as MATERIALIZED VIEWs
 * What to do with ALTER TABLE ... SET SCHEMA?
