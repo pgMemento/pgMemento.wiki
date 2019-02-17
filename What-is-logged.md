@@ -5,6 +5,7 @@ The following table provides an overview what DML and DDL events are logged and 
 | 1     | CREATE TABLE'                | DROP TABLE                         | -                              |
 | 12    | (ALTER TABLE) RENAME TABLE'  | (ALTER TABLE) RENAME TABLE'        | -                              |
 | 2     | (ALTER TABLE) ADD COLUMN'    | (ALTER TABLE) DROP COLUMN'         | -                              |
+| 21    | ADD AUDIT_ID                 | DROP AUDIT_ID                      | -                              |
 | 22    | (ALTER TABLE) RENAME COLUMN' | (ALTER TABLE) RENAME COLUMN'       | -                              |
 | 3     | INSERT                       | DELETE                             | NULL                           |
 | 4     | UPDATE                       | UPDATE                             | changed fields of changed rows |
@@ -12,6 +13,7 @@ The following table provides an overview what DML and DDL events are logged and 
 | 6     | (ALTER TABLE) DROP COLUMN'   | (ALTER TABLE) ADD COLUMN' + UPDATE | all rows of dropped columns    |
 | 7     | DELETE                       | INSERT                             | all fields of deleted rows     |
 | 8     | TRUNCATE                     | INSERT                             | all fields of table            |
+| 8     | DROP AUDIT_ID                | ADD AUDIT_ID + INSERT              | all fields of table            |
 | 9     | DROP TABLE'                  | CREATE TABLE'                      | all fields of table (TRUNCATE) |
 
 ' Captured by event triggers
