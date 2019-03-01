@@ -4,6 +4,7 @@
 * [How does it work](https://github.com/pgMemento/pgMemento/wiki/How-does-it-work)
 * [Background](https://github.com/pgMemento/pgMemento/wiki/Background)
 * [Database schema](https://github.com/pgMemento/pgMemento/wiki/Database-schema)
+* [History](https://github.com/pgMemento/pgMemento/wiki/History)
 
 ### Setup
 * [Requirements](https://github.com/pgMemento/pgMemento/wiki/Requirements)
