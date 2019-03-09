@@ -1,4 +1,4 @@
-The restore API also allows for persisting a restored recordset as either a VIEW (default), MATERIALZED VIEW or TABLE. Therefore, use the `pgmemento.restore_table_state` function where you can also address a new target schema for storing the history. With the last flag parameter you choose to overrite already restored entities.
+The restore API also allows for persisting a restored recordset as either a VIEW (default), MATERIALIZED VIEW or TABLE. Therefore, use the `pgmemento.restore_table_state` function where you can also address a new target schema for storing the history. With the last flag parameter you choose to overrite already restored entities.
 
 ```sql
 SELECT
