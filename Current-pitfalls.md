@@ -1,6 +1,6 @@
 ## Audit trail will be out of sync after dump and restore
 
-In `audit_table_log` and `table_event_log` the OID of an audited table is stored in one column. This makes tracing in the audit trail very easy. However, when dumped and restored tables will get new OIDs causing the audit trail to be out of sync with the data tables. To fix this, the mentioned columns in the log tables must be updated to the recent OIDs. The process will produce some downtime for the audit trail and is also error prone and therefore not desirable. The next release will tackle this problem, but it requires some breaking changes in the table schema of pgMemento.
+In `audit_table_log` and `table_event_log` the OID of an audited table is stored in one column. This makes tracing in the audit trail very easy. However when dumped and restored, tables will get new OIDs causing the audit trail to be out of sync with the data tables. At least, the audit table views can reflect this change and the `audit_table_log` will be updated as soon as DDL events occurs. To enable tracing, the mentioned columns in the log tables must be updated to the recent OIDs. The process will produce some downtime for the audit trail and is also error prone and therefore not desirable. The next release will tackle this problem, but it requires some breaking changes in the table schema of pgMemento.
 
 ## Mixing DML and DDL commands in one transaction
 
