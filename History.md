@@ -41,8 +41,9 @@
 * Improved reverts for `ADD COLUMN`, `ALTER COLUMN`, `RENAME TABLE/COLUMN` events and composite data types
 * Added test routines and moved docs to GitHub wiki
 
-### v0.7 (2019-03-??)
+### v0.6.1 (2019-03-23)
 
 * Added support for quoted schemas, tables and columns
 * Catching also column constraint changes with `ALTER COLUMN` events
 * More robust parsing of DDL queries which can now also contain comments
+* Improved audit views listing tables with different OIDs than in `audit_table_log`
