@@ -14,6 +14,7 @@
 * [Stopping an audit trail](https://github.com/pgMemento/pgMemento/wiki/Stopping-an-audit-trail)
 * [Uninstall pgMemento](https://github.com/pgMemento/pgMemento/wiki/Uninstall-pgMemento)
 * [Upgrade from v0.5 to v0.6](https://github.com/pgMemento/pgMemento/wiki/Upgrade-from-v0.5-to-v0.6)
+* [Upgrade from v0.6 to v0.6.1](https://github.com/pgMemento/pgMemento/wiki/Upgrade-from-v0.6-to-v0.6.1)
 
 ### Schema
 * [Transaction_log](https://github.com/pgMemento/pgMemento/wiki/Transaction_log)
