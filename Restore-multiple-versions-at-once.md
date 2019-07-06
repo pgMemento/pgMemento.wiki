@@ -1,9 +1,9 @@
 You are not only interested in the historic version before the second transaction ID parameter and want to inspect the evolution of one row? Then, use the `pgmemento.restore_records` function. This will return all versions within the transaction ID frame. Narrowing the filter window can be really helpful if your audit trail is already quite long.
 
-The returned rows also include the corresponding event_id and transaction_id to facilitate the analysis of your audit trail. Therefore, the column definition list needs to be extended by these two columns. Again, the `pgmemento.restore_record_definition` function is of help, but when restoring multiple versions is has to be called with different parameters. Like `pgmemento.restore_records` it needs two transaction ID values. Instead of passing the table and schema name you have to pass the table OID as the table could have been ranamed. 
+The returned rows also include the corresponding event_id and transaction_id to facilitate the analysis of your audit trail. Therefore, the column definition list needs to be extended by these two columns. Again, the `pgmemento.restore_record_definition` function is of help, but when restoring multiple versions is has to be called with different parameters. Like `pgmemento.restore_records` it needs two transaction ID values. Instead of passing the table and schema name you have to pass the table's `log_id` from the `audit_table_log` table as the table could have been ranamed. To get the `log_id` of an already deleted table or renamed table either query the `pgmemento.audit_table_log` table or use the helper functions by pgMemento.
 
 ```sql
-SELECT pgmemento.restore_record_definition(1, 10, 'public.table_A'::regclass::oid);
+SELECT pgmemento.restore_record_definition(1, 10, 1);
 
                                         restore_record_definition
 ---------------------------------------------------------------------------------------------------------------
@@ -15,8 +15,6 @@ FROM
   pgmemento.restore_records(1, 10, 'table_A', 'public', 555)
   AS (id integer, column_B text, column_C character, audit_id bigint, event_id integer, transaction_id integer);
 ``` 
-
-Here, we used a cast to `regclass::oid` to get the table OID, but this works only if the table still exist in the database. To get the OID of an already deleted table or renamed table either query the `pgmemento.audit_table_log` table or use the helper functions by pgMemento.
 
 The queried versions can, of course, be restored to JSONB, too.
 
@@ -50,7 +48,8 @@ FROM (
     pgmemento.row_log r
     ON r.event_id = e.id
   WHERE
-    e.table_relid = 'public.table_A'::regclass::oid
+    e.table_name = 'table_A'
+    AND e.schema_name = 'public'
     AND (r.audit_id = 10 OR e.op_id IN (1,12,2,22))
     AND e.transaction_id > (
       SELECT
@@ -58,7 +57,7 @@ FROM (
       FROM
         pgmemento.audit_table_log
       WHERE
-        relid = 'public.table_A'::regclass::oid
+        log_id = 1 // public.table_A
       )
   ORDER BY
     e.transaction_id,
