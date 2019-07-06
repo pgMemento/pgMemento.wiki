@@ -15,9 +15,9 @@ _**TRANSACTION_LOG** (columns process_id, client_port not displayed)_
 
 _**TABLE_EVENT_LOG**_
 
-| ID  | transaction_id | op_id | table_operation | schema_name | table_name  | table_relid |
-| --- |:--------------:|:-----:|:---------------:|:-----------:|:-----------:|:-----------:|
-| 10  | 10             | 4     | UPDATE          | public      | table_A     | 44444444    |
+| ID  | transaction_id | op_id | table_operation | table_name | public_name |
+| --- |:--------------:|:-----:|:---------------:|:----------:|:-----------:|
+| 10  | 10             | 4     | UPDATE          | table_A    | public      |
 
 _**ROW_LOG**_
 
