@@ -47,3 +47,8 @@
 * Catching also column constraint changes with `ALTER COLUMN` events
 * More robust parsing of DDL queries which can now also contain comments
 * Improved audit views listing tables with different OIDs than in `audit_table_log`
+
+### v0.7.0 (2019-xx-xx)
+
+* Provide a pgMemento Postgres Extension (by Serge Latyntsev)
+* Stop relying on OID columns in log tables for recovery
