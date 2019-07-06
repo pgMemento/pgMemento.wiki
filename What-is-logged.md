@@ -14,7 +14,7 @@ The following table provides an overview what DML and DDL events are logged and 
 | 7     | DELETE                       | INSERT                             | all fields of deleted rows     |
 | 8     | TRUNCATE                     | INSERT                             | all fields of table            |
 | 8     | DROP AUDIT_ID                | ADD AUDIT_ID + INSERT              | all fields of table            |
-| 9     | DROP TABLE'                  | CREATE TABLE'                      | all fields of table (TRUNCATE) |
+| 9     | DROP TABLE'                  | RECREATE TABLE'                    | all fields of table (TRUNCATE) |
 
 ' Captured by event triggers
 '' Only if USING is found in the ALTER COLUMN command 
