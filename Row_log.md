@@ -6,4 +6,4 @@ The `pgmemento.row_log` table is the most important log table in pgMemento, beca
 
 The `row_log` is filled by [AFTER table triggers](https://github.com/pgMemento/pgMemento/wiki/DML-logging) or some [event triggers](https://github.com/pgMemento/pgMemento/wiki/DDL-logging) e.g. in case of ALTER COLUMN or DROP COLUMN events. The `audit_id` column creates the link to each row of audited tables. It's the tracer of the audit trail.
 
-The `event_key` column stores the transaction and statement unix timestamp as well as the table name, schema name and event type. Thus, row logs can be referenced with a table event and corresponding transaction. The temporal part of the key also allows for partitioning the `row_log` table.
+The `event_key` column stores the transaction and statement unix timestamp as well as the internal txid, the event type, the table name and schema name. Thus, row logs can be referenced with a table event and corresponding transaction. The temporal part of the key also allows for partitioning the `row_log` table.
