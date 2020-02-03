@@ -16,8 +16,7 @@ _**TABLE_EVENT_LOG**_
 
 | ID  | transaction_id | stmt_time                | op_id | table_operation | table_name | public_name | event_key |
 | --- |:--------------:|:------------------------:|:-----:|:---------------:|:----------:|:-----------:|:----------------------------------------------:|
-| 10  | 10             | 2020-07-02 18:53:00.100  | 4     | UPDATE          | table_A    | public      | 
-1581097980_1581097980_1000000_4_table_A_public |
+| 10  | 10             | 2020-07-02 18:53:00.100  | 4     | UPDATE          | table_A    | public      | 1581097980_1581097980_1000000_4_table_A_public |
 
 _**ROW_LOG**_
 
