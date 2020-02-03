@@ -16,14 +16,14 @@ _**TABLE_EVENT_LOG**_
 
 | ID  | transaction_id | stmt_time                | op_id | table_operation | table_name | public_name | event_key |
 | --- |:--------------:|:------------------------:|:-----:|:---------------:|:----------:|:-----------:|:----------------------------------------------:|
-| 10  | 10             | 2020-07-02 18:53:00.100  | 4     | UPDATE          | table_A    | public      | 1581097980_1581097980_1000000_4_table_A_public |
+| 10  | 10             | 2020-07-02 18:53:00.100  | 4     | UPDATE          | table_A    | public      | 1581097980;1581097980;1000000;4;table_A;public |
 
 _**ROW_LOG**_
 
 | ID  | audit_id | event_key                                      | changes                  |
 | --- |:--------:|:----------------------------------------------:|:------------------------:|
-| 1   | 555      | 1581097980_1581097980_1000000_4_table_A_public | {"column_B":"old_value"} |
-| 2   | 556      | 1581097980_1581097980_1000000_4_table_A_public | {"column_B":"old_value"} |
-| 3   | 557      | 1581097980_1581097980_1000000_4_table_A_public | {"column_B":"old_value"} |
+| 1   | 555      | 1581097980;1581097980;1000000;4;table_A;public | {"column_B":"old_value"} |
+| 2   | 556      | 1581097980;1581097980;1000000;4;table_A;public | {"column_B":"old_value"} |
+| 3   | 557      | 1581097980;1581097980;1000000;4;table_A;public | {"column_B":"old_value"} |
 
 As you can see only the changes are logged. DELETE and TRUNCATE commands would cause logging of complete rows while INSERTs would leave a the `changes` field blank. Thus, there is no data redundancy.
