@@ -20,10 +20,16 @@ _**TABLE_EVENT_LOG**_
 
 _**ROW_LOG**_
 
-| ID  | audit_id | event_key                                      | changes                  |
+| ID  | audit_id | event_key                                      | old_data                 |
 | --- |:--------:|:----------------------------------------------:|:------------------------:|
 | 1   | 555      | 1581097980;1581097980;1000000;4;table_A;public | {"column_B":"old_value"} |
 | 2   | 556      | 1581097980;1581097980;1000000;4;table_A;public | {"column_B":"old_value"} |
 | 3   | 557      | 1581097980;1581097980;1000000;4;table_A;public | {"column_B":"old_value"} |
 
-As you can see only the changes are logged. DELETE and TRUNCATE commands would cause logging of complete rows while INSERTs would leave a the `changes` field blank. Thus, there is no data redundancy.
+As you can see only the changes are logged. DELETE and TRUNCATE commands would cause logging of complete rows while INSERTs would leave the `old_data` field blank. Thus, there is no data redundancy.
+
+But, if you init pgMemento to also log new values you will see the opposite behavior in the `new_data` column. It will be empty on deletions but the whole row is logged on INSERTs. For UPDATEs only the changed columns are logged, too, but with the new value instead:
+
+| old_data                 | new_data                 |
+| ------------------------ |:------------------------:|
+| {"column_B":"old_value"} | {"column_B":"new_value"} |
