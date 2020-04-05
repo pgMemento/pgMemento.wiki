@@ -11,9 +11,9 @@ _**Note:**_ The temporal filter is defined by the second transaction ID paramete
  
 ## Column definition list
 
-`pgmemento.restore_record` returns any record. So, it is necessary to provide a column definition list with the column names and data types which have to match the logs. Again, the `audit_column_log` could be queried but for convenience you can use the function `pgmemento.restore_record_definition` that returns the correct column definition list for you.
+`pgmemento.restore_record` returns any record. So, it is necessary to provide a column definition list with the column names and data types which have to match the logs. Again, the `audit_column_log` could be queried but for convenience you can use the function `pgmemento.restore_record_definition` that returns the correct column definition list for you. If your `audit_id` column name is different than the default `pgmemento_audit_id`, specify it in the last argument.
 ```sql
-SELECT pgmemento.restore_record_definition(10, 'table_A', 'public');
+SELECT pgmemento.restore_record_definition(10, 'table_A', 'public', 'audit_id');
 
                     restore_record_definition
 ---------------------------------------------------------------------
