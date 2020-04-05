@@ -4,6 +4,6 @@ Restoring a set of records from a table works very similar like restoring a sing
 SELECT
   *
 FROM
-  pgmemento.restore_recordset(1, 10, 'table_A', 'public')
+  pgmemento.restore_recordset(1, 10, 'table_A', 'public', 'audit_id')
   AS (id integer, column_B text, column_C character, audit_id bigint);
 ```
