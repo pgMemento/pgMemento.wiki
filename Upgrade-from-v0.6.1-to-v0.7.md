@@ -10,7 +10,7 @@ Simply run the `UPGRADE_v061_to_v07.sql` script with psql from inside a shell en
 
 `psql -h localhost -p 5432 -U my_user -d my_database -f UPGRADE_061_to_V07.sql`
 
-It will replace all functions and alter tables `table_event_log` and `audit_table_log` The script should finish with the message _"pgMemento upgrade completed!"_.
+It will replace all functions and alter log tables. The script should finish with the message _"pgMemento upgrade completed!"_.
 
 ## Breaking changes
 
