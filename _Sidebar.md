@@ -21,6 +21,7 @@
 * [Transaction_log](https://github.com/pgMemento/pgMemento/wiki/Transaction_log)
 * [Table_event_log](https://github.com/pgMemento/pgMemento/wiki/Table_event_log)
 * [Row_log](https://github.com/pgMemento/pgMemento/wiki/Row_log)
+* [Audit_schema_log](https://github.com/pgMemento/pgMemento/wiki/Audit_schema_log)
 * [Audit_table_log](https://github.com/pgMemento/pgMemento/wiki/Audit_table_log)
 * [Audit_column_log](https://github.com/pgMemento/pgMemento/wiki/Audit_column_log)
 * [Audit_tables VIEW](https://github.com/pgMemento/pgMemento/wiki/Audit_tables-VIEW)
