@@ -1,6 +1,6 @@
 pgMemento uses two logging stages. The first trigger is fired **BEFORE** each statement on each audited table. Every transaction is only logged once in the `transaction_log` table. The PK value is stored in a local transaction variable. Within the trigger procedure the corresponding table operations are logged as well in the `table_event_log` table.
 
-A table operation is logged once per table per transaction and statement timestamp. This means if e.g. two UPDATEs happen during one transaction they are logged as long as their execution time differs. If not, then all row logs are referenced to the first event that has been inserted into `table_event_log`. In the next chapter you will see why this doesn't produce consistency issues.
+A table operation is logged once per table per transaction and statement timestamp. This means if e.g. two UPDATEs happen during one transaction they are both logged as long as their execution time differs. If not, then all row logs are referenced to the first event that has been inserted into `table_event_log`. In the next chapter you will see why this doesn't produce consistency issues.
 
 The second logging stage is related to the data that has changed. Row-level triggers are fired **AFTER** each operations on the audited tables. For each row change table event metadata (unix timestamps, table and event type) is stored again to allow referencing to logs from the BEFORE phase.
 
@@ -28,7 +28,7 @@ _**ROW_LOG**_
 
 As you can see only the changes are logged. DELETE and TRUNCATE commands would cause logging of complete rows while INSERTs would leave the `old_data` field blank. Thus, there is no data redundancy.
 
-But, if you init pgMemento to also log new values you will see the opposite behavior in the `new_data` column. It will be empty on deletions but the whole row is logged on INSERTs. For UPDATEs only the changed columns are logged, too, but with the new value instead:
+But, if you [init](https://github.com/pgMemento/pgMemento/wiki/Start-pgMemento) pgMemento to also log new values you will see the opposite behavior in the `new_data` column. It will be empty on deletions but the whole row is logged on INSERTs. For UPDATEs only the changed columns are logged, too, but with the new value instead:
 
 | old_data                 | new_data                 |
 | ------------------------ |:------------------------:|
