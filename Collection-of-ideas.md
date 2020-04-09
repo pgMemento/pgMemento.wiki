@@ -1,10 +1,9 @@
-## Ideas for v0.7
+## Ideas for v0.8
 
-* Build a pgMemento PostgreSQL extension
-* Remove OID columns in `audit_table_log` and `table_event_log` to keep audit trail in sync with the data.
-* Add a timestamp column to `table_event_log` and feed it with `statement_timestamp()`. This way multiple events of the same type can be logged per transaction.
-* Have an `audit_schema_log` table to control for which schemas pgMemento has been initialized and where to handle CREATE TABLE events
-* But, what to do with ALTER TABLE ... SET SCHEMA?
+* Revisit restore algorithms that work both with `old_data` and `new_data` columns of `row_log` table
+* Add replay API to repeat certain transactions based on the `new_data` log
+* Add more event triggers for schema changes
+* How to cope custom audit_ids not following a global sequence
 * More [testing](https://github.com/pgMemento/pgMemento/wiki/Testing)
 
 ## General ideas
