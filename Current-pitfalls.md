@@ -1,3 +1,0 @@
-## Removing keys from the data log 
-
-Deleting a key from the `row_log` with `pgmemento.delete_key` can produce an empty JSONB, as explained [here](https://github.com/pgMemento/pgMemento/wiki/Data-corrections). This can have a negative side effect when reverting some events that expect the existence of that specific key, e.g. DELETE, TRUNCATE, ALTER COLUMN, DROP COLUMN. In this case the **restored value will be NULL**. Reverting an ALTER COLUMN event would then transform existing data into NULL.
