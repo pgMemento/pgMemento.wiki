@@ -53,7 +53,6 @@
 ### Manage the audit trail
 * [Delete logs](https://github.com/pgMemento/pgMemento/wiki/Delete-logs)
 * [Data corrections](https://github.com/pgMemento/pgMemento/wiki/Data-corrections)
-* [Current pitfalls](https://github.com/pgMemento/pgMemento/wiki/Current-pitfalls)
 
 ### Future development
 * [Branching](https://github.com/pgMemento/pgMemento/wiki/Branching)
