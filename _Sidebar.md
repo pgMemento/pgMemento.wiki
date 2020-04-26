@@ -5,6 +5,7 @@
 * [Background](https://github.com/pgMemento/pgMemento/wiki/Background)
 * [Database schema](https://github.com/pgMemento/pgMemento/wiki/Database-schema)
 * [History](https://github.com/pgMemento/pgMemento/wiki/History)
+* [Media](https://github.com/pgMemento/pgMemento/wiki/Media)
 
 ### Setup
 * [Requirements](https://github.com/pgMemento/pgMemento/wiki/Requirements)
