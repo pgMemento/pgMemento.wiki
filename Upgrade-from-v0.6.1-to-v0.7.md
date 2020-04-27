@@ -4,13 +4,13 @@ To upgrade from v0.6 to v0.7, first, please make sure that you have upgraded to 
 SELECT table_operation FROM pgmemento.table_event_log  WHERE op_id = 21;
 ```
 
-If the result is not `ADD AUDIT_ID`, you know you're on v0.6. If there is no such event in the `table_event_log` you can safely run the update to v0.7.
+If the result is not `ADD AUDIT_ID`, you know you're on v0.6. If there is no such event in the `table_event_log` you can safely run the update to v0.7. Simply run the `UPGRADE_v061_to_v07.sql` script with psql from inside a shell environment. It will replace all functions and alter log tables. The script should finish with the message _"pgMemento upgrade completed!"_.
 
-Simply run the `UPGRADE_v061_to_v07.sql` script with psql from inside a shell environment.
+```bash
+psql -h localhost -p 5432 -U my_user -d my_database -f UPGRADE_061_to_V07.sql
+```
 
-`psql -h localhost -p 5432 -U my_user -d my_database -f UPGRADE_061_to_V07.sql`
-
-It will replace all functions and alter log tables. The script should finish with the message _"pgMemento upgrade completed!"_.
+Note, log triggers will be switched off for a short amount of time during the upgrade process. This is when some of the log logs tables are dropped and their copies are renamed to take their place. This might only take some seconds. If you care for keeping all changes in the logs during the upgrade, you should disable writes for the time of the upgrade. pgMemento's event triggers are disabled for the entire upgrade process, so avoid schema migrations.
 
 ## Breaking changes
 
