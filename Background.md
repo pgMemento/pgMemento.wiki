@@ -14,8 +14,8 @@ that provide the same functionality like pgMemento. A notable implementation is 
 
 ## Contributors
 
-Felix Kunde (implementation, planning)
-Serge Latyntsev (extension, builds)
+* Felix Kunde (implementation, planning)
+* Serge Latyntsev (extension, builds)
 
 We would be very happy if there are other PostgreSQL developers out there who are interested in pgMemento and willing to help to improve it. Together we might create a powerful, easy-to-use versioning approach for PostgreSQL.
 
