@@ -15,7 +15,7 @@ that provide the same functionality like pgMemento. A notable implementation is 
 ## Special Thanks
 
 * Serge Latyntsev --> For writing the build and test code for the pgMemento extension
-* Lenz Weber & Mayflower team --> For using pgMemento in production
+* Lenz Weber, Maria Haubner & Mayflower team --> For [using](https://blog.mayflower.de/8530-postgraphile-audit-plugin.html#more-8530) pgMemento in production
 * Petra Sauer --> For support and discussions on a pgMemento research paper  
 * Hans-Jürgen Schönig --> recommend to use a generic JSON auditing
 * Christophe Pettus --> recommend to only log changes
