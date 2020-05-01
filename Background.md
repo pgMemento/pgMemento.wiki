@@ -12,9 +12,15 @@ If you want to use a tool, that's proven to run in production for several years 
 If you think the days for using triggers for auditing are numbered because of the new logical decoding feature of PostgreSQL you are probably right. But this technology is still young and there are not many tools out there 
 that provide the same functionality like pgMemento. A notable implementation is [Logicaldecoding](https://github.com/sebastian-r-schmidt/logicaldecoding) by Sebastian R. Schmidt. [pgaudit](https://github.com/pgaudit/pgaudit) by David Steele is great for logging transaction metadata (not the data itself).
 
+## Contributors
+
+Felix Kunde (implementation, planning)
+Serge Latyntsev (extension, builds)
+
+We would be very happy if there are other PostgreSQL developers out there who are interested in pgMemento and willing to help to improve it. Together we might create a powerful, easy-to-use versioning approach for PostgreSQL.
+
 ## Special Thanks
 
-* Serge Latyntsev --> For writing the build and test code for the pgMemento extension
 * Lenz Weber, Maria Haubner & Mayflower team --> For [using](https://blog.mayflower.de/8530-postgraphile-audit-plugin.html#more-8530) pgMemento in production
 * Petra Sauer --> For support and discussions on a pgMemento research paper  
 * Hans-Jürgen Schönig --> recommend to use a generic JSON auditing
