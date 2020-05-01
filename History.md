@@ -48,11 +48,11 @@
 * More robust parsing of DDL queries which can now also contain comments
 * Improved audit views listing tables with different OIDs than in `audit_table_log`
 
-### v0.7.0 (2019-04-2x)
+### v0.7.0 (2019-05-0x)
 
 * Provide a pgMemento Postgres Extension (by Serge Latyntsev)
 * Optionally logging new data in `row_log`, too
 * New `audit_schema_log` table to configure default audit_id column name and logging behavior
 * Start auditing also after `CREATE TABLE AS` and `SELECT INTO` events
 * Stop relying on OID columns in log tables for recovery
-* New scriptable API to init, start and stop pgMemento for a schema
+* New scriptable API to init, start, stop and drop pgMemento for a schema
