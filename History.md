@@ -48,7 +48,7 @@
 * More robust parsing of DDL queries which can now also contain comments
 * Improved audit views listing tables with different OIDs than in `audit_table_log`
 
-### v0.7.0 (2019-05-0x)
+### v0.7.0 (2020-05-01)
 
 * Provide a pgMemento Postgres Extension (by Serge Latyntsev)
 * Optionally logging new data in `row_log`, too
