@@ -2,11 +2,13 @@ To activate auditing for an entire database schema simply run the `init` functio
 
 ```sql
 SELECT pgmemento.init(
-  schema_name := 'data',                    -- default is 'public' 
-  audit_id_column_name := 'audit_trail_id', -- default is 'pgmemento_audit_id'
-  log_old_data := TRUE,                     -- default is true
-  log_new_data := TRUE,                     -- default is false
-  trigger_create_table := TRUE              -- default is false
+  schema_name := 'data',                     -- default is 'public' 
+  audit_id_column_name := 'audit_trail_id',  -- default is 'pgmemento_audit_id'
+  log_old_data := TRUE,                      -- default is true
+  log_new_data := TRUE,                      -- default is false
+  log_state := TRUE,                         -- default is false
+  trigger_create_table := TRUE               -- default is false
+  except_tables  := ARRAY['table_xyz']       -- default is empty
 );
 ```
 
@@ -17,11 +19,11 @@ You can also use the interactive `INIT.sql` script from a shell environment with
 You will face the follwing prompts:
 1. Specify the target database schema you want to log.
 2. Choose to log new values on changes as JSON. y for yes, n for no. Default is no.
-3. Decide to log already existing data as inserted (again y or n, default no)
+3. Decide to log already existing data as inserted (again y or n, default no). This useful to have a proper baseline for the audit trail.
 4. Choose if newly created tables shall be enabled for auditing automatically (again y or n, default no).
 5. Define a set of tables you want to exclude from auditing (comma-separated list).
 
-**_Note:_** Logging existing data as inserted is useful to have a proper baseline for the audit trail.
+**_Note:_** The interactive script doesn't let you choose the `audit_id_column_name` and if logging old values should be turned off because it's strongly recommended as of version v0.7 to use the default behavior. For example, the RESTORE API only works on behalf of the `old_data` column in the [row_log](https://github.com/pgMemento/pgMemento/wiki/Row_log) table.
 
 After initialization, the schema is now registered in the `audit_schema_log` table. Auditing can also be started manually for single tables - e.g. in case they were excluded first on init - using the following function, which adds an additional tracer column to the table and creates triggers that are fired during DML changes. Note
 
