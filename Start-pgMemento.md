@@ -25,6 +25,10 @@ You will face the follwing prompts:
 
 **_Note:_** The interactive script doesn't let you choose the `audit_id_column_name` and if logging old values should be turned off because it's strongly recommended as of version v0.7 to use the default behavior. For example, the RESTORE API only works on behalf of the `old_data` column in the [row_log](https://github.com/pgMemento/pgMemento/wiki/Row_log) table. Reusing existing ID columns for the audit trail is not yet supported.
 
+## Altering the logging behavior
+
+If you've already initialized auditing but find yourself wanting to enable logging new data or feeling a different for the tracer column than `pgmemento_audit_id` would be better, you can call the `pgmemento.reinit` endpoint. It has the same arguments than `init` and will simply drop and create auditing for a given schema without logging data, but updating the `audit_schema_log`. Note, that this process can take a few seconds.
+
 ## Start auditing for single tables
 
 Auditing can also be started manually for single tables - e.g. in case they were excluded first on init - using the following function, which adds an additional tracer column to the table and creates triggers that are fired during DML changes. Note
@@ -43,6 +47,8 @@ SELECT pgmemento.create_table_audit(
 With the last argument you define, if existing data is logged or not. For each row in the audited tables another row will be written to the `row_log` table telling the system that it has been 'inserted' at the timestamp the procedure has been executed. Depending on the amount of data that has to be defined as INSERTed this process can take a while. By passing FALSE for the last argument nothing is logged in the first place. If you change your mind later, you can still call `pgmemento.log_table_baseline` (or `pgmemento.log_schema_baseline`). But for a clean baseline you should do it before the first queries hit the table, because rows with existings logs will be excluded from the baseline.
 
 **_Hint:_** When setting up a new database I would recommend to start pgMemento after bulk imports. Otherwise the import will be slower and several different timestamps might appear in the `transaction_log` table.
+
+## Create pgMemento's event triggers
 
 If the `init` function or script has not been used event triggers can be created by calling the following procedure:
 
