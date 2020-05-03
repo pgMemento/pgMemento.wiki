@@ -10,7 +10,7 @@
 ### Setup
 * [Requirements](https://github.com/pgMemento/pgMemento/wiki/Requirements)
 * [Install pgMemento](https://github.com/pgMemento/pgMemento/wiki/Install-pgMemento)
-* [Start pgMemento](https://github.com/pgMemento/pgMemento/wiki/Start-pgMemento)
+* [Initialize auditing](https://github.com/pgMemento/pgMemento/wiki/Initialize-auditing)
 * [Pause and restart logging](https://github.com/pgMemento/pgMemento/wiki/Pause-and-restart-logging)
 * [End an audit trail](https://github.com/pgMemento/pgMemento/wiki/End-an-audit-trail)
 * [Uninstall pgMemento](https://github.com/pgMemento/pgMemento/wiki/Uninstall-pgMemento)
