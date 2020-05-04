@@ -7,4 +7,3 @@ So far, I've tested pgMemento mostly with workflows from one of my other project
 ## What's open to test
 
 I haven't worked with table inheritence or table partitioning, yet, so I can't tell if they impose some problems to the logging behaviour of pgMemento.
-
