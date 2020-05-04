@@ -1,9 +1,9 @@
 ## Ideas for v0.8
 
+* Allow users to reuse existing unique ID columns as the table's audit_id. Are there any side-effects if such custom audit_ids are not following a global sequence?
 * Revisit restore algorithms that work both with `old_data` and `new_data` columns of `row_log` table
 * Add replay API to repeat certain transactions based on the `new_data` log
 * Add more event triggers for schema changes
-* How to cope with custom audit_ids not following a global sequence?
 * More [testing](https://github.com/pgMemento/pgMemento/wiki/Testing)
 
 ## General ideas
