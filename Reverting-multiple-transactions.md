@@ -10,5 +10,4 @@ It uses nearly the same query but with an additional ordering by transaction ids
 SELECT pgmemento.revert_distinct_transactions(lower_txid, upper_txid);
 ```
 
-_**Note:**_ If tables are created and dropped again during one transaction or a range of transactions `revert_distinct_transaction` is the better choice. Otherwise, the `txid_range` columns in tables `audit_table_log`
-and `audit_column_log` will be empty (but only if CREATE TABLE events are logged automatically).
+_**Note:**_ If tables are created and dropped again during one transaction or a range of transactions `revert_distinct_transaction` is the better choice. Otherwise, the `txid_range` columns in tables `audit_table_log` and `audit_column_log` will be empty (but only if CREATE TABLE events are logged automatically).
