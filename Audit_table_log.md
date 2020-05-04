@@ -17,6 +17,8 @@ PostgreSQL offers some cool operators for range types which are useful for resto
 
 When a table is renamed it has a similar effect to the content of the `audit_table_log` like dropping the table. The transaction ID of the RENAME TABLE event is saved as the upper boundary and a new row is inserted using the same ID as the lower boundary. Through the `log_id` column you can still tell that it's the same table. Some functions in pgMemento that allow for filtering by a transaction ID range have to deal with renamed tables. Therefore, these functions require the `log_id` value from `audit_table_log` instead of explicit table and schema names.
 
+## Get a table's log_id
+
 To get the `log_id` of a historic table use the `pgmemento.audit_table_check` function. It returns many different parameters which can be helpful for restore workflows, incl. the historic table and schema name as well as the ID value from the `audit_table_log`. If the table still exists it also returns values for the current table name, schema name and `audit_table_log` ID. If the table has not been renamed they are the same like the first parameters.
 
 ```sql
