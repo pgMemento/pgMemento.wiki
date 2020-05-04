@@ -5,7 +5,7 @@ Auditing can be paused either by calling `pgmemento.stop` or by running the inte
 1. The schema, where you want to stop/start logging and
 2. define a set of tables you want to exclude from the action (comma-separated list)
 
-The function or script should finish with the message "pgMemento is stopped for <your_chosen_schema> schema.". If you exclude tables then "partly" is added in the message.
+The function or script should finish with the message "pgMemento is stopped for <your_chosen_schema> schema.". If you exclude tables then "partly" is added to the message.
 
 ## Pause logging for single tables
 
@@ -17,11 +17,11 @@ SELECT pgmemento.drop_table_log_trigger('table_A', 'public');
 
 ## Restart auditing
 
-To start auditing again you can call `pgmemento.start` or run the `START_AUDITING` script. This will only work if pgMemento is already initialized in the schema and registered in the `audit_schema_log`. The `start` endpoint offers the same options than [init](https://github.com/pgMemento/pgMemento/wiki/Initialize-auditing) except that you cannot log the existing content of the table. If you choose a different logging behavior or default audit_id column name for the name, a new entry is written to the `audit_schema_log`.
+To start auditing again you can call `pgmemento.start` or run the `START_AUDITING` script. This will only work if pgMemento is already initialized in the schema and registered in the `audit_schema_log`. The `start` endpoint offers the same options than [init](https://github.com/pgMemento/pgMemento/wiki/Initialize-auditing) except that you cannot log the existing content of tables. If you choose a different logging behavior or default name for the audit_id column, a new entry is written to the `audit_schema_log`.
 
 ## Create log triggers for a single table
 
-If you want to recreate the log triggers for a single table and don't want to use the `start` function by excluding every other table, call the following function:
+If you want to recreate the log triggers for a single table and don't want to use the `start` endpoint by excluding every other table, call the following function:
 
 ```sql
 SELECT pgmemento.create_table_log_trigger(
