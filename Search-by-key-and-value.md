@@ -6,5 +6,5 @@ SELECT DISTINCT
 FROM
   pgmemento.row_log
 WHERE 
-  changes @> '{"column_B": "old_value"}'::jsonb;
+  old_data @> '{"column_B": "old_value"}'::jsonb;
 ```
