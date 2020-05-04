@@ -3,13 +3,13 @@ To get all changes per `audit_id` of one transaction as one row of JSONB you can
 ```sql
 SELECT
   r.audit_id,
-  pgmemento.jsonb_merge(r.changes ORDER BY r.id) AS first_changes,
-  pgmemento.jsonb_merge(r.changes ORDER BY r.id DESC) AS last_changes
+  pgmemento.jsonb_merge(r.old_data ORDER BY r.id) AS first_changes,
+  pgmemento.jsonb_merge(r.old_data ORDER BY r.id DESC) AS last_changes
 FROM
   pgmemento.row_log r
 JOIN
   pgmemento.table_event_log e 
-  ON e.id = r.event_id
+  ON e.event_key = r.event_key
 WHERE
   e.transaction_id = 1000000
 GROUP BY
