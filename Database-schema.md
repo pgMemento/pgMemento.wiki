@@ -1,4 +1,5 @@
-As of version 0.6 the `pgmemento` schema consist of 5 log tables and 2 view:
+As of version 0.7 the `pgmemento` schema consist of 6 log tables and 2 view:
+* [audit_schema_log](https://github.com/pgMemento/pgMemento/wiki/Audit_schema_log) [TABLE]: Stores information about audited schemas
 * [audit_table_log](https://github.com/pgMemento/pgMemento/wiki/Audit_table_log) [TABLE]: Stores information about audited tables
 * [audit_column_log](https://github.com/pgMemento/pgMemento/wiki/Audit_column_log) [TABLE]: Stores information about columns of audited tables
 * [transaction_log](https://github.com/pgMemento/pgMemento/wiki/Transaction_log) [TABLE]: Stores metadata about transactions
