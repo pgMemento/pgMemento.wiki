@@ -43,3 +43,17 @@ pgMemento should now be installed in your PostgreSQL. You can connect to any DB 
 If pgMemento is listed there you are now able to run:
 
 `CREATE EXTENSION pgmemento;`
+
+## Check the pgMemento version
+
+To check which version of pgMemento you have just installed run the following command:
+
+```sql
+SELECT full_version, build_id FROM pgmemento.version();
+
+ full_version    | build_id 
+-----------------+----------
+ pgMemento 0.7.0 | 60
+```
+
+`build_id` refers to the pull request number, to make it easy to track which changes are included. It might change in the future to the commit hash.
