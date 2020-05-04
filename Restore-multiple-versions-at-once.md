@@ -6,14 +6,14 @@ The returned rows also include the corresponding event_id and transaction_id to 
 SELECT pgmemento.restore_record_definition(1, 10, 1);
 
                                         restore_record_definition
----------------------------------------------------------------------------------------------------------------
- AS (id integer, column_B text, column_C character, audit_id bigint, event_id integer, transaction_id integer)
+--------------------------------------------------------------------------------------------------------------------
+ AS (id integer, column_B text, column_C character, audit_trail_id bigint, event_id integer, transaction_id integer)
 
 SELECT
   *
 FROM
   pgmemento.restore_records(1, 10, 'table_A', 'public', 555)
-  AS (id integer, column_B text, column_C character, audit_id bigint, event_id integer, transaction_id integer);
+  AS (id integer, column_B text, column_C character, audit_trail_id bigint, event_id integer, transaction_id integer);
 ``` 
 
 The queried versions can, of course, be restored to JSONB, too.
@@ -46,11 +46,11 @@ FROM (
     pgmemento.table_event_log e
   LEFT JOIN
     pgmemento.row_log r
-    ON r.event_id = e.id
+    ON r.event_key = e.event_key
   WHERE
     e.table_name = 'table_A'
     AND e.schema_name = 'public'
-    AND (r.audit_id = 10 OR e.op_id IN (1,12,2,22))
+    AND (r.audit_id = 10 OR e.op_id IN (1,11,12,2,21,22))
     AND e.transaction_id > (
       SELECT
         min(lower(txid_range))
