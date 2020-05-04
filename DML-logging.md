@@ -28,7 +28,7 @@ _**ROW_LOG**_
 
 As you can see only the changes are logged. DELETE and TRUNCATE commands would cause logging of complete rows while INSERTs would leave the `old_data` field blank. Thus, there is no data redundancy.
 
-But, if you [init](https://github.com/pgMemento/pgMemento/wiki/Start-pgMemento) pgMemento to also log new values you will see the opposite behavior in the `new_data` column. It will be empty on deletions but the whole row is logged on INSERTs. For UPDATEs only the changed columns are logged, too, but with the new value instead:
+But, if you [init](https://github.com/pgMemento/pgMemento/wiki/Initialize-auditing) pgMemento to also log new values you will see the opposite behavior in the `new_data` column. It will be empty on deletions but the whole row is logged on INSERTs. For UPDATEs only the changed columns are logged, too, but with the new value instead:
 
 | old_data                 | new_data                 |
 | ------------------------ |:------------------------:|
