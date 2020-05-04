@@ -23,7 +23,7 @@ FROM
   pgmemento.get_column_list_by_txid(10, 'table_A', 'public');
 ```
 
-When querying by a range of transaction IDs you have to use the table's OID as input, as name could have changed. If some columns have changed by name or data type all the different versions will appear in the result set. To avoid name abiguity a counter is included into the result. The `txid_range` column is returned as well to allow for further filtering.
+When querying by a range of transaction IDs you have to use the table's `log_id` as input, as the name could have changed. You can retrieve if from the `audit_table_log` or by using the [audit_table_check](https://github.com/pgMemento/pgMemento/wiki/Audit_table_log#get-a-tables-log_id) function. If some columns have changed by name or data type all the different versions will appear in the result set. To avoid name abiguity a counter is included into the result. The `txid_range` column is returned as well to allow for further filtering.
 
 ```sql
 SELECT
@@ -33,5 +33,5 @@ SELECT
   ordinal_position,
   txid_range
 FROM
-  pgmemento.get_column_list_by_txid_range(1, 10, 'public.table_A'::regclass::oid);
+  pgmemento.get_column_list_by_txid_range(1, 10, 1);
 ```
