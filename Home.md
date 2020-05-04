@@ -6,11 +6,12 @@
 
 # Key features
 
-* Generic audit trail that handles schema changes
+* Generic centralized audit trail with old and new JSONB deltas
+* Supports schema versioning and logs data changes caused by it
 * Clear separation of transactions, events and logged data
 * On-the-fly queries of historic tuples
-* Restoring of former table or schema states in a separate database schema incl. constraints and indexes
 * Reverting previous DML and DDL events
+* Restoring of former table or schema states in a separate database schema incl. constraints and indexes
 * Logs can be dropped without affecting the versioning mechanism
 
 # Licence
