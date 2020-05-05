@@ -42,7 +42,7 @@
 * [Thinking in transactions](https://github.com/pgMemento/pgMemento/wiki/Thinking-in-transactions)
 * [Restore a value](https://github.com/pgMemento/pgMemento/wiki/Restore-a-value)
 * [Restore a record](https://github.com/pgMemento/pgMemento/wiki/Restore-a-record)
-* [Restore a recordset (table)](https://github.com/pgMemento/pgMemento/wiki/Restore-a-recordset-(table))
+* [Restore a recordset (table)](https://github.com/pgMemento/pgMemento/wiki/Restore-a-recordset)
 * [Restore multiple versions at once](https://github.com/pgMemento/pgMemento/wiki/Restore-multiple-versions-at-once)
 * [Persist a restored recordset](https://github.com/pgMemento/pgMemento/wiki/Persist-a-restored-recordset)
 
