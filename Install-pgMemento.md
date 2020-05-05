@@ -17,12 +17,14 @@ Copying the documentation ... done
 Building the archive ...   adding: pgmemento-0.7/
   adding: pgmemento-0.7/README.pgmemento
   adding: pgmemento-0.7/META.json
+  adding: pgmemento-0.7/LICENSE.pgmemento
   adding: pgmemento-0.7/Makefile
   adding: pgmemento-0.7/sql/
   adding: pgmemento-0.7/sql/pgmemento.sql
   adding: pgmemento-0.7/test/
   adding: pgmemento-0.7/doc/
-  adding: pgmemento-0.7/doc/... (all doc files)
+  adding: pgmemento-0.7/doc/pgmemento-docs-0.7/
+  adding: pgmemento-0.7/doc/pgmemento-docs-0.7/... (all doc files)
   adding: pgmemento-0.7/pgmemento.control
 done
 ```
