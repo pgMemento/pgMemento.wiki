@@ -2,7 +2,7 @@ To activate auditing for an entire database schema simply run the `init` functio
 
 ```sql
 SELECT pgmemento.init(
-  schema_name := 'data',                     -- default is 'public' 
+  schemaname := 'data',                     -- default is 'public' 
   audit_id_column_name := 'audit_trail_id',  -- default is 'pgmemento_audit_id'
   log_old_data := TRUE,                      -- default is true
   log_new_data := TRUE,                      -- default is false
@@ -36,7 +36,7 @@ Auditing can also be started manually for single tables - e.g. in case they were
 ```sql
 SELECT pgmemento.create_table_audit(
   table_name := 'table_A',
-  schema_name := 'public',
+  schemaname := 'public',
   audit_id_column_name := 'audit_trail_id',
   log_old_data := TRUE,
   log_new_data := TRUE,
