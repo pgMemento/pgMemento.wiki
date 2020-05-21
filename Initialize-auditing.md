@@ -35,7 +35,7 @@ Auditing can also be started manually for single tables - e.g. in case they were
 
 ```sql
 SELECT pgmemento.create_table_audit(
-  table_name := 'table_A',
+  tablename := 'table_A',
   schemaname := 'public',
   audit_id_column_name := 'audit_trail_id',
   log_old_data := TRUE,
