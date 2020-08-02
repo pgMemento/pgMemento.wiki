@@ -57,3 +57,9 @@
 * Start auditing also after `CREATE TABLE AS` and `SELECT INTO` events
 * Stop relying on OID columns in log tables for recovery
 * New scriptable API to init, start, stop and drop pgMemento for a schema
+
+### v0.7.1 (2020-08-03)
+
+* Log session_user instead of current_user because of SECURITY DEFINER
+* Support restoring JSONB and array values
+* Bugfixes on audit initialization
