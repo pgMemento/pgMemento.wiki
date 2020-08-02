@@ -14,18 +14,18 @@ Copying the control file ... done
 Preparing the filesystem structure ... done
 Compiling the extension SQL ... done
 Copying the documentation ... done
-Building the archive ...   adding: pgmemento-0.7/
-  adding: pgmemento-0.7/README.pgmemento
-  adding: pgmemento-0.7/META.json
-  adding: pgmemento-0.7/LICENSE.pgmemento
-  adding: pgmemento-0.7/Makefile
-  adding: pgmemento-0.7/sql/
-  adding: pgmemento-0.7/sql/pgmemento.sql
-  adding: pgmemento-0.7/test/
-  adding: pgmemento-0.7/doc/
-  adding: pgmemento-0.7/doc/pgmemento-docs-0.7/
-  adding: pgmemento-0.7/doc/pgmemento-docs-0.7/... (all doc files)
-  adding: pgmemento-0.7/pgmemento.control
+Building the archive ...   adding: pgmemento-0.7.1/ (stored 0%)
+  adding: pgmemento-0.7.1/sql/ (stored 0%)
+  adding: pgmemento-0.7.1/sql/pgmemento.sql (deflated 82%)
+  adding: pgmemento-0.7.1/sql/pgmemento--0.7--0.7.1.sql (deflated 70%)
+  adding: pgmemento-0.7.1/META.json (deflated 63%)
+  adding: pgmemento-0.7.1/test/ (stored 0%)
+  adding: pgmemento-0.7.1/doc/ (stored 0%)
+  adding: pgmemento-0.7.1/doc/README.pgmemento (deflated 49%)
+  adding: pgmemento-0.7.1/doc/LICENSE.pgmemento (deflated 66%)
+  adding: pgmemento-0.7.1/doc/pgmemento-docs-0.7.1/ (stored 0%)
+  adding: pgmemento-0.7.1/pgmemento.control (deflated 30%)
+  adding: pgmemento-0.7.1/Makefile (deflated 46%)
 done
 ```
 
@@ -34,7 +34,7 @@ pgMemento is now bundled in a zip file within the newly created `dist` directory
 
 ## Install the extension
 
-Change to the `dist` folder and unzip the archive. Change to the unpacked `pgmemento-0.7` directory and run:
+Change to the `dist` folder and unzip the archive. Change to the unpacked `pgmemento-0.7.1` directory and run:
 
 `make && sudo make install`
 
@@ -55,7 +55,7 @@ SELECT full_version, build_id FROM pgmemento.version();
 
  full_version    | build_id 
 -----------------+----------
- pgMemento 0.7.0 | 60
+ pgMemento 0.7.1 | 72
 ```
 
 `build_id` refers to the pull request number, to make it easy to track which changes are included. It might change in the future to the commit hash.
