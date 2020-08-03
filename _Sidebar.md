@@ -1,4 +1,4 @@
-### [Home](https://github.com/pgMemento/pgMemento/wiki/Home)
+### [Home](https://github.com/pgMemento/pgMemento/wiki/0.-Home)
 
 ### General
 * [How does it work](https://github.com/pgMemento/pgMemento/wiki/How-does-it-work)
