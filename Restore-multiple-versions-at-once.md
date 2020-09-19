@@ -26,9 +26,9 @@ _**Note:**_ In the final result there is no way to see, when a column version di
 
 RENAME COLUMN events represent an edge case which does not produce a row version because nothing is logged in the `pgmemento.row_log` table. However, the renamed column does appear in the result set but without any values. This might change in the future. For now, as soon as an event is logged in the `row_log` table the current value of the renamed column will appear in the result and the value of the previous version will be NULL.
 
-## Multiple version with `restore.record`
+## Multiple version with `restore_record`
 
-Instead of calling `pgmemento.restore_records` to get all versions at once, it is also possible to iterate over all events with the `pgmemento.restore.record` function with JSONB output. This can be done with a LATERAL construct. To see the evolution of a tuple for all events use a fixed lower boundary for the transaction ID window. To see logs only when a change ocurred use a lead window functions to get pairs of subsequent events (see outcommented field in query):
+Instead of calling `pgmemento.restore_records` to get all versions at once, it is also possible to iterate over all events with the `pgmemento.restore_record` function with JSONB output. This can be done with a LATERAL construct. To see the evolution of a tuple for all events use a fixed lower boundary for the transaction ID window. To see logs only when a change ocurred use a lead window functions to get pairs of subsequent events (see outcommented field in query):
 
 ```sql
 SELECT
