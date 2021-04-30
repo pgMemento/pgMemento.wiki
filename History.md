@@ -63,3 +63,9 @@
 * Log session_user instead of current_user because of SECURITY DEFINER
 * Support restoring JSONB and array values
 * Bugfixes on audit initialization
+
+### v0.7.1 (2021-05-0?)
+
+* Fixing restoring NULL values introduced with `v0.7.1`
+* Fix reverting changes with array values
+* Move from travis CI to GitHub actions
