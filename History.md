@@ -64,7 +64,7 @@
 * Support restoring JSONB and array values
 * Bugfixes on audit initialization
 
-### v0.7.1 (2021-05-0?)
+### v0.7.2 (2021-05-01)
 
 * Fixing restoring NULL values introduced with `v0.7.1`
 * Fix reverting changes with array values
