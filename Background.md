@@ -1,8 +1,5 @@
 The auditing approach of pgMemento is nothing new. Define triggers to log changes in your database is a well known practice. There are other tools which can also be used. When I started the development for pgMemento I wasn't aware of that there are so many solutions out there (and new ones popping up every once in while).
 
-If you want a clearer table structure for logged data, say a history table for each audited table, have a look at [tablelog](http://pgfoundry.org/projects/tablelog/) by Andreas Scherbaum. It's easy to query different versions of a row. 
-Restoring former states is also possible. It writes all the data twice, though. Runs only on Linux.
-
 If you prefer to work with validity intervals for each row try out the [temporal_tables](http://pgxn.org/dist/temporal_tables/) extension by Vlad Arkhipov or the [table_version](http://pgxn.org/dist/table_version) extension by Jeremy Palmer. [This talk](http://pgday.ru/files/papers/9/pgday.2015.magnus.hagander.tardis_orm.pdf) by Magnus Hagander goes in a similar direction.
 
 If you like the idea of generic logging, but you prefer hstore over JSONB check out [audit trigger 91plus](http://wiki.postgresql.org/wiki/audit_trigger_91plus) by Craig Ringer. It does not provide functions to restore previous database state or to rollback certain transactions.
