@@ -24,6 +24,7 @@ We would be very happy if there are other PostgreSQL developers out there who ar
 * Christophe Pettus --> recommend to only log changes
 * Claus Nagel --> conceptual advices about logging
 * Nikolai Lebedev --> feedback, discussion and sharing ideas
+* Grant Bakker --> feedback and testing
 * Ugur Yilmaz --> feedback and suggestions
 * Maximilian Allies --> For setting up Travis yml script
 * Steve --> coming up with the idea of a `session_info` field
