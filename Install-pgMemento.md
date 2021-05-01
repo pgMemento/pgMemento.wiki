@@ -34,7 +34,7 @@ pgMemento is now bundled in a zip file within the newly created `dist` directory
 
 ## Install the extension
 
-Change to the `dist` folder and unzip the archive. Change to the unpacked `pgmemento-0.7.1` directory and run:
+Change to the `dist` folder and unzip the archive. Change to the unpacked `pgmemento-0.7.2` directory and run:
 
 `make && sudo make install`
 
