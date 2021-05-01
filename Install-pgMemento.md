@@ -14,18 +14,18 @@ Copying the control file ... done
 Preparing the filesystem structure ... done
 Compiling the extension SQL ... done
 Copying the documentation ... done
-Building the archive ...   adding: pgmemento-0.7.1/ (stored 0%)
-  adding: pgmemento-0.7.1/sql/ (stored 0%)
-  adding: pgmemento-0.7.1/sql/pgmemento.sql (deflated 82%)
-  adding: pgmemento-0.7.1/sql/pgmemento--0.7--0.7.1.sql (deflated 70%)
-  adding: pgmemento-0.7.1/META.json (deflated 63%)
-  adding: pgmemento-0.7.1/test/ (stored 0%)
-  adding: pgmemento-0.7.1/doc/ (stored 0%)
-  adding: pgmemento-0.7.1/doc/README.pgmemento (deflated 49%)
-  adding: pgmemento-0.7.1/doc/LICENSE.pgmemento (deflated 66%)
-  adding: pgmemento-0.7.1/doc/pgmemento-docs-0.7.1/ (stored 0%)
-  adding: pgmemento-0.7.1/pgmemento.control (deflated 30%)
-  adding: pgmemento-0.7.1/Makefile (deflated 46%)
+Building the archive ...   adding: pgmemento-0.7.2/ (stored 0%)
+  adding: pgmemento-0.7.2/sql/ (stored 0%)
+  adding: pgmemento-0.7.2/sql/pgmemento.sql (deflated 82%)
+  adding: pgmemento-0.7.2/sql/pgmemento--0.7--0.7.2.sql (deflated 70%)
+  adding: pgmemento-0.7.2/META.json (deflated 63%)
+  adding: pgmemento-0.7.2/test/ (stored 0%)
+  adding: pgmemento-0.7.2/doc/ (stored 0%)
+  adding: pgmemento-0.7.2/doc/README.pgmemento (deflated 49%)
+  adding: pgmemento-0.7.2/doc/LICENSE.pgmemento (deflated 66%)
+  adding: pgmemento-0.7.2/doc/pgmemento-docs-0.7.2/ (stored 0%)
+  adding: pgmemento-0.7.2/pgmemento.control (deflated 30%)
+  adding: pgmemento-0.7.2/Makefile (deflated 46%)
 done
 ```
 
@@ -55,7 +55,7 @@ SELECT full_version, build_id FROM pgmemento.version();
 
  full_version    | build_id 
 -----------------+----------
- pgMemento 0.7.1 | 72
+ pgMemento 0.7.2 | 87
 ```
 
 `build_id` refers to the pull request number, to make it easy to track which changes are included. It might change in the future to the commit hash.
