@@ -55,7 +55,7 @@ SELECT full_version, build_id FROM pgmemento.version();
 
  full_version    | build_id 
 -----------------+----------
- pgMemento 0.7.2 | 87
+ pgMemento 0.7.2 | 89
 ```
 
 `build_id` refers to the pull request number, to make it easy to track which changes are included. It might change in the future to the commit hash.
