@@ -69,3 +69,8 @@
 * Fixing restoring NULL values introduced with `v0.7.1`
 * Fix reverting changes with array values
 * Move from travis CI to GitHub actions
+
+### v0.7.3 (2021-12-28)
+
+* PostgreSQL 14 support - session variables must start with a letter
+* Logging changes from all table events happening at the same `statement_timestamp` (e.g. with a stored procedure)
