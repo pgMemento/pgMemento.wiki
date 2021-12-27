@@ -16,7 +16,7 @@
 * [Uninstall pgMemento](https://github.com/pgMemento/pgMemento/wiki/Uninstall-pgMemento)
 * [Upgrade from v0.6 to v0.6.1](https://github.com/pgMemento/pgMemento/wiki/Upgrade-from-v0.6-to-v0.6.1)
 * [Upgrade from v0.6.1 to v0.7](https://github.com/pgMemento/pgMemento/wiki/Upgrade-from-v0.6.1-to-v0.7)
-* [Upgrade from v0.7 to v0.7.2](https://github.com/pgMemento/pgMemento/wiki/Upgrade-from-v0.7-to-v0.7.2)
+* [Upgrade from v0.7 to v0.7.3](https://github.com/pgMemento/pgMemento/wiki/Upgrade-from-v0.7-to-v0.7.3)
 
 ### Schema
 * [Transaction_log](https://github.com/pgMemento/pgMemento/wiki/Transaction_log)
