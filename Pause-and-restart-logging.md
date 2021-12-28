@@ -17,7 +17,7 @@ SELECT pgmemento.drop_table_log_trigger('table_A', 'public');
 
 ## Restart auditing
 
-To start auditing again you can call `pgmemento.start` or run the `START_AUDITING` script. This will only work if pgMemento is already initialized in the schema and registered in the `audit_schema_log`. The `start` endpoint offers the same options than [init](https://github.com/pgMemento/pgMemento/wiki/Initialize-auditing) except that you cannot log the existing content of tables. If you choose a different logging behavior or default name for the audit_id column, a new entry is written to the `audit_schema_log`.
+To start auditing again you can call `pgmemento.start` or run the `START_AUDITING` script. This will only work if pgMemento is already initialized in the schema and registered in the `audit_schema_log`. The `start` endpoint offers the same options than [init](https://github.com/pgMemento/pgMemento/wiki/Initialize-auditing) except that you cannot log the existing content of tables. If you choose a different logging behavior or default name for the `audit_id` column, the `reinit` endpoint is called, hence a new entry is written to the `audit_schema_log`.
 
 ## Create log triggers for a single table
 
