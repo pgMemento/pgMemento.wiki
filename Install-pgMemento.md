@@ -14,20 +14,21 @@ Copying the control file ... done
 Preparing the filesystem structure ... done
 Compiling the extension SQL ... done
 Copying the documentation ... done
-Building the archive ...   adding: pgmemento-0.7.3/ (stored 0%)
-  adding: pgmemento-0.7.3/sql/ (stored 0%)
-  adding: pgmemento-0.7.3/sql/pgmemento--0.7--0.7.3.sql (deflated 80%)
-  adding: pgmemento-0.7.3/sql/pgmemento--0.7.2--0.7.3.sql (deflated 80%)
-  adding: pgmemento-0.7.3/sql/pgmemento--0.7.1--0.7.3.sql (deflated 80%)
-  adding: pgmemento-0.7.3/sql/pgmemento.sql (deflated 82%)
-  adding: pgmemento-0.7.3/Makefile (deflated 46%)
-  adding: pgmemento-0.7.3/META.json (deflated 63%)
-  adding: pgmemento-0.7.3/pgmemento.control (deflated 30%)
-  adding: pgmemento-0.7.3/doc/ (stored 0%)
-  adding: pgmemento-0.7.3/doc/LICENSE.pgmemento (deflated 66%)
-  adding: pgmemento-0.7.3/doc/pgmemento-docs-0.7.3/ (stored 0%)
-  adding: pgmemento-0.7.3/pgmemento.control (deflated 30%)
-  adding: pgmemento-0.7.3/Makefile (deflated 46%)
+Building the archive ...   adding: pgmemento-0.7.4/ (stored 0%)
+  adding: pgmemento-0.7.4/sql/ (stored 0%)
+  adding: pgmemento-0.7.4/sql/pgmemento--0.7--0.7.4.sql (deflated 80%)
+  adding: pgmemento-0.7.4/sql/pgmemento--0.7.3--0.7.4.sql (deflated 80%)
+  adding: pgmemento-0.7.4/sql/pgmemento--0.7.2--0.7.4.sql (deflated 80%)
+  adding: pgmemento-0.7.4/sql/pgmemento--0.7.1--0.7.4.sql (deflated 80%)
+  adding: pgmemento-0.7.4/sql/pgmemento.sql (deflated 82%)
+  adding: pgmemento-0.7.4/Makefile (deflated 46%)
+  adding: pgmemento-0.7.4/META.json (deflated 63%)
+  adding: pgmemento-0.7.4/pgmemento.control (deflated 30%)
+  adding: pgmemento-0.7.4/doc/ (stored 0%)
+  adding: pgmemento-0.7.4/doc/LICENSE.pgmemento (deflated 66%)
+  adding: pgmemento-0.7.4/doc/pgmemento-docs-0.7.4/ (stored 0%)
+  adding: pgmemento-0.7.4/pgmemento.control (deflated 30%)
+  adding: pgmemento-0.7.4/Makefile (deflated 46%)
 done
 ```
 
@@ -36,7 +37,7 @@ pgMemento is now bundled in a zip file within the newly created `dist` directory
 
 ## Install the extension
 
-Change to the `dist` folder and unzip the archive. Change to the unpacked `pgmemento-0.7.3` directory and run:
+Change to the `dist` folder and unzip the archive. Change to the unpacked `pgmemento-0.7.4` directory and run:
 
 `make && sudo make install`
 
@@ -57,7 +58,7 @@ SELECT full_version, build_id FROM pgmemento.version();
 
  full_version    | build_id 
 -----------------+----------
- pgMemento 0.7.3 | 93
+ pgMemento 0.7.4 | 100
 ```
 
 `build_id` refers to the pull request number, to make it easy to track which changes are included. It might change in the future to the commit hash.
