@@ -74,3 +74,8 @@
 
 * PostgreSQL 14 support - session variables must start with a letter
 * Logging changes from all table events happening at the same `statement_timestamp` (e.g. with a stored procedure)
+
+### v0.7.4 (2022-10-31)
+
+* PostgreSQL 15 support in test suite
+* Log table state functions not limited to only 50 columns
