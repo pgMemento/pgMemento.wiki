@@ -1,4 +1,4 @@
-The `pgmemento.row_log` table is the most important log table in pgMemento, because it stores the historic data a.k.a the audit trail. It only consists of four columns:
+The `pgmemento.row_log` table is the most important log table in pgMemento, because it stores the historic data a.k.a the audit trail. It only consists of five columns:
 * `id BIGSERIAL`: The Primary Key
 * `audit_id BIGINT NOT NULL`: The implicit link to a table's row
 * `event_key TEXT`: Concatenated metadata of table event to join with `table_event_log` table
